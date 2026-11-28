@@ -1,0 +1,13 @@
+7. Go to GitHub and search for: JayPokale/Chisle
+Or search the web for: Chisle npx chisle token
+
+1) Make sure you have Node.js 18 or later.
+2) Preview first: run npx chisle with --dry-run. It lists every file the installer would touch.
+3) Install: npx chisle
+It sets up each supported agent it finds.
+4) Claude Code only? Use the plugin instead:
+claude plugin marketplace add JayPokale/Chisle
+claude plugin install chisle@chisle
+5) Changed your mind? The uninstall option reverts everything.
+
+The installer may ask you to star the repo. Only an explicit y does anything, and it never asks in CI.

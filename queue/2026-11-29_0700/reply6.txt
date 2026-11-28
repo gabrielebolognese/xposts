@@ -1,0 +1,10 @@
+6. Setup:
+Go to GitHub and search for: muaaz9329/cheap-ag
+Or search the web for: Cheap Agent cheap-agent Claude Code MCP
+
+1. You need Claude Code or Codex, Node.js 20+, and an API key with a few dollars on it (OpenRouter is the recommended hosted option). Local Ollama works with no key.
+2. Run: npx cheap-agent
+3. Claude Code: in each project, run /cheapag:allow once before any code goes to a provider.
+4. Codex: run codex plugin marketplace add muaaz9329/cheap-ag and then codex plugin add cheapag@cheap-agent. After that, run the cheapag allow command once in each project.
+5. Optional: turn on hook mode so Opus hands every code change to the cheap model.
+6. Review the uncommitted changes and commit them yourself.

@@ -1,0 +1,1 @@
+2. The YAGNI-first ruleset pushes the agent toward the minimal code the task needs. The terse ruleset shortens the answers around that code. On one sample prompt, Chisle's answer averaged 515 tokens vs 1,081 with no ruleset, so 52% shorter. Shorter did not mean worse: on Sonnet 5.5, accuracy stayed at 156 of 156, the same as the bare model.

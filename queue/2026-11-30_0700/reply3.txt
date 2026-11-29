@@ -1,0 +1,6 @@
+3. Billed output tokens in Claude Code, as a share of the same model with no ruleset (13 prompts, 3 runs each):
+
+Opus 5.5: Chisle 51%, ponytail 58%, caveman 86%
+Sonnet 5.5: Chisle 61%, ponytail 73%, caveman 78%
+
+So it beats both rulesets it was built from.

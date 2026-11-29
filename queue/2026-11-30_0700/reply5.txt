@@ -1,0 +1,1 @@
+5. On four real agent tasks, the runs cost 73% of baseline with Chisle, vs 108% for caveman and 103% for ponytail. Every run fixed its task. Two extras worth running: npx chisle tools trims tool schemas you never use (added in v3.10.0), and npx chisle mcp wrap trims MCP output. It covers Codex, Antigravity and GitHub Copilot in VS Code.

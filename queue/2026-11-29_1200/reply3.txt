@@ -1,6 +1,5 @@
-3. Billed output tokens in Claude Code, as a share of the same model with no ruleset (13 prompts, 3 runs each):
-
-Opus 5.5: Chisle 51%, ponytail 58%, caveman 86%
-Sonnet 5.5: Chisle 61%, ponytail 73%, caveman 78%
-
-So it beats both rulesets it was built from.
+3. The author's SWE-bench Verified runs, counting Opus tokens:
+Adding a feature: 154k vs 57k, 63% less, both pass all tests.
+7 everyday bug fixes: 1.6M vs 655k, 59% less, 7 of 7 solved by both.
+9 of the hardest bugs: 3.0M vs 1.3M, 55% less, but 6 of 9 solved vs 7 of 9 for plain Opus.
+That's where the 2.2-2.7x plan figure comes from. The README says it plainly: "It won't make Opus ten times cheaper."

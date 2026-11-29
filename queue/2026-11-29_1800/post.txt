@@ -1,0 +1,16 @@
+anyone capping claude code with --max-budget-usd
+Your cap is not the wall you think it is.
+
+I cap every unattended Claude Code session on my PC at $160 and 7 hours. Nobody is awake while it runs, so that one flag is my whole safety net.
+
+But the number you type is only half of it. The Claude Code docs attach conditions to that flag, and they change what it actually protects you from.
+
+One decides whether the cap works at all, depending on how you launch the session. Another is about what the cap gets checked against, and it isn't what you'd assume.
+
+A third is about what counts toward the cap once Claude Code starts handing work off.
+
+If you set your cap at the most you can afford to lose, you may have set the wrong number. The docs say what to do instead, and my setup follows it now.
+
+Inside: the fine print, the one-line command I run every night, and what a $160 cap turned into across a full project with fix rounds.
+
+All of it is in the article below.

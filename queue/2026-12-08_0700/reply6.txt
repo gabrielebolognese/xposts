@@ -1,0 +1,4 @@
+6. You can also drive it from inside your agent. Claude Code: /plugin marketplace add EL4CTEO/fast-anything then /plugin install fast-anything@fast-anything
+Codex: codex plugin marketplace add EL4CTEO/fast-anything
+As an MCP server: claude mcp add fast-anything -- fast-anything mcp
+The repo has 6,952 stars and 551 forks, licensed Apache-2.0 or MIT, your choice.

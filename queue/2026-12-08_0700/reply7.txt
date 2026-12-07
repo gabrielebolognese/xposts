@@ -1,0 +1,11 @@
+7. Mini setup guide:
+Go to GitHub and search for: EL4CTEO/fast-anything
+Or web search: fast-anything EL4CTEO
+1. Install the CLI: npm i -g @el4cteo/fast-anything
+Or with Rust: cargo install fast-anything
+2. Scanning only needs your app's runtime. Porting needs Rust, so install it with rustup.
+3. Check your setup: fast-anything doctor
+4. Make a new branch, then run the full pipeline: fast-anything go --agent claude -- python app.py
+Use codex instead of claude if that's your agent.
+5. Read the generated Rust before you merge.
+6. Add this to CI so every enabled port gets rebuilt and replayed: fast-anything check --runs 5 --max-slowdown 3

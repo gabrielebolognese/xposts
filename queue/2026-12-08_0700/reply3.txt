@@ -1,0 +1,1 @@
+3. The author's own runs on a 12-thread i5-10500: Python fuzzy dedupe went from 4.91s to 42ms (116x). PHP went from 2.94s to 53ms (55x). Go 21x, TypeScript 20x, Ruby 14x. Java only got 3x overall but 11x on the function, because the rest is JVM startup. Generated ports are multithreaded, so whole-app gains scale with your machine's thread count.

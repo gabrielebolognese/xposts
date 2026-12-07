@@ -1,0 +1,2 @@
+4. One command runs the whole loop: fast-anything go --agent claude -- python app.py
+--agent takes claude, codex or any command that reads a prompt on stdin. It ports the outermost loop it can, so your app crosses into Rust once instead of millions of times. After enabling a port, run fast-anything check --runs 5 --max-slowdown 3 in CI. It rebuilds and replays each enabled port before benchmarking the app.

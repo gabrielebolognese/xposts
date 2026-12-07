@@ -1,0 +1,3 @@
+Your Python app doesn't need a rewrite. Porting the hot code to Rust cut a demo from 4.91s to 42ms.
+
+The tool, how it proves each port, and the setup:

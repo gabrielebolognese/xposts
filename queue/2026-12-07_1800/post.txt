@@ -1,0 +1,16 @@
+claude code users paying for code review bots.
+ALIBABA JUST OPEN-SOURCED THEIRS
+
+A team of five on CodeRabbit Essentials pays $1,800 a year for a bot that reads their diffs. Alibaba just released the reviewer its own developers used for two years, free under Apache-2.0.
+
+What made me stop: in Alibaba's test on 200 real PRs, it beat Claude Code on precision with the SAME model, using about 1/9 of the tokens.
+
+So why isn't everyone switching today?
+
+Because "free" comes with a footnote, and the only independent test so far went badly. Both are in the article, along with the one weakness the README says is there on purpose.
+
+It also wasn't my pipeline's top pick this month. The tool that scored higher broke over the weekend, and I won't walk you through a setup that fails.
+
+Inside: the five minute install, the Claude Code route that needs no new subscription, and the GitHub setup that comments on every PR without anyone lifting a finger.
+
+Read it below before your next seat renewal.

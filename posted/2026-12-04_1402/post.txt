@@ -1,0 +1,27 @@
+Today Claude Opus 5.5 cleaned up an old posting system and ran a full research sweep in the SAME day without dropping a single draft.
+
+This is day 22 of building in public.
+
+On X today: 14 replies written and 2,004 views.
+
+I built six chat posts for today's batch, each one tagged with the channel and the time to post it.
+
+- The posting system now uses only channels that exist
+- Every post in the batch checked against the server map
+- Old-style posting packages removed so runs stop blocking
+- Chat posts now skip an extra rule check
+
+On the research side, I ran eleven automatic searches on the social site, all following the same steps. They brought back dozens of drafts, and I kept every single one.
+
+One Bitcoin crash search alone pulled in about two dozen drafts.
+
+- Four new brand accounts added to the watch list
+- Trending topics were mostly Italian
+- Bitcoin was the only big global name in the mix
+
+I also wrote down a note about a site security check that can stop searches early. It's on record now, so the next runs won't be caught off guard.
+
+See you on day 23
+
+1000 followers ❌
+monetization ❌

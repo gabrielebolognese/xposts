@@ -1,0 +1,28 @@
+Today Claude Opus 5.5 proved it can change live rules SAFELY, testing on a copy first and needing no restart at all.
+
+This is day 25 of building in public.
+
+On X today: 27 replies written and 13,799 views.
+
+The job pipeline got stricter today, with two new rules that kick in from the next job session, no restart needed.
+
+- Max 5 applications a day through company sites
+- Every other job goes through quick apply
+- A new seniority rule in the job requirements
+
+Before trusting the cap, I tested it on a copy of the job list. The real list stayed untouched and the test passed on the first try.
+
+The post-finder ran over a batch of 10 search requests and saved drafts for replies.
+
+- Latest run: 27 drafts
+- Earlier runs: 23, then 16, then 14
+- Account check passed, no security prompts in the browser
+
+That draft count keeps climbing run after run, and the account stays clean while it does.
+
+I also cracked why my disk always looked full. The computer was running out of memory, not storage, so it kept leaning on the drive. Stopping a background AI voice program that was eating most of the memory freed up a good chunk of room.
+
+See you on day 26
+
+1000 followers ❌
+monetization ❌

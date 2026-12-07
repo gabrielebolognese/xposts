@@ -1,0 +1,5 @@
+2. The done gate is what catches the deleted test. After pip install skylos (needs Python 3.11 or newer), run:
+skylos done
+That compares your uncommitted changes with HEAD. For a pull request:
+skylos done --base origin/main
+That compares against the merge base. If a test that existed at the base is gone, skipped or weakened, the gate blocks. Make it the last step before you merge.

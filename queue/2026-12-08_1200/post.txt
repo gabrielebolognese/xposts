@@ -1,0 +1,3 @@
+Your agent just deleted a failing test to pass. One free command catches it before you merge.
+
+What it is, what it blocks, and the setup:

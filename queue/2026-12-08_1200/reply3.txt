@@ -1,0 +1,3 @@
+3. To catch problems while the agent works, install the hooks:
+skylos agent install-hooks
+That covers Claude Code in this project. Use skylos agent install-hooks --user for all projects. post-edit checks only the lines the agent changed and sends failures back so it fixes them. stop blocks the agent from saying "done" while issues it added are still open. v5.10.1 (Dec 5) sped up analysis on large repos.

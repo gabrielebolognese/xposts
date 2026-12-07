@@ -1,0 +1,11 @@
+6. Setup guide. Go to GitHub and search for: duriantaco/skylos. Or search the web for: Skylos agent hooks.
+1. Check that you have Python 3.11 or newer.
+2. Install it: pip install skylos
+3. Add the hooks to Claude Code for this project: skylos agent install-hooks
+For all projects: skylos agent install-hooks --user
+For Codex: skylos agent install-hooks --codex
+For Cursor: skylos agent install-hooks --cursor
+4. Before you call a task finished: skylos done
+5. Before you merge a PR: skylos done --base origin/main
+6. For a full local scan: skylos . -a
+The core checks run on your machine. Nothing is sent anywhere unless you opt into Skylos Cloud.

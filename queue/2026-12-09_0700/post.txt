@@ -1,0 +1,3 @@
+Your .mcp.json might be leaking a GitHub token. A free local scanner catches it before you push.
+
+What it flags, how to run it, and its limits:

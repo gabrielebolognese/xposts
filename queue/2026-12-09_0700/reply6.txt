@@ -1,0 +1,13 @@
+6. How to get it running:
+Go to GitHub and search for: erkamyaman/safe-anything. Or search the web for: safe-anything security scanner erkamyaman.
+
+1. Install with Rust: cargo install safe-anything
+Or run it through Node without installing: npx safe-anything .
+Native binaries for macOS, Linux and Windows are on the repo's Releases page.
+2. Scan your project folder: safe-anything .
+3. Let Claude Code scan its own work by adding the MCP server: claude mcp add safe-anything -- safe-anything mcp
+It exposes the scan and list_rules tools.
+4. Or install the plugin inside Claude Code:
+/plugin marketplace add erkamyaman/safe-anything
+/plugin install safe-anything@safe-anything
+5. Fix what it reports and run it again before you push. Latest version at the time of writing: v1.2.1.

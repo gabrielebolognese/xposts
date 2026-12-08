@@ -1,0 +1,4 @@
+4. Use it as a gate. It exits with 1 when something high or critical is found, so it works as a pre-commit or CI check as is. Since v1.2.1, a scan that does not finish (failed dependency check, unreadable files) exits with 2 instead of reporting no problems. For GitHub Actions:
+- uses: erkamyaman/safe-anything@v1.2.1
+  with:
+    fail-on: high

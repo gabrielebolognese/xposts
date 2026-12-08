@@ -1,0 +1,14 @@
+codex users setting up a review bot on every pull request.
+READ THIS BEFORE YOU COPY THE YAML
+
+Alibaba's free PR reviewer ships with a ready-made GitHub workflow. Copy one file, add four settings, and a bot comments on every pull request. That part is quick.
+
+The part I slowed down on is one check inside that workflow. Delete it to "clean things up" and strangers can burn through your API quota just by leaving a comment on your PR.
+
+The docs aren't fully sure of themselves either. They give one of the secrets you need two different names.
+
+So this isn't a "free tool, go install it" post. I wrote down exactly where it's worse than CodeRabbit, and the four situations where I'd keep paying. One of them means some of you already get CodeRabbit for free.
+
+There's also the one setting that stops a single huge PR from running up your bill, and a middle ground for teams who don't want to pick just one tool.
+
+Everything's in the article below.

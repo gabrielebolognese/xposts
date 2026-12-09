@@ -1,0 +1,16 @@
+solo devs asking claude code to review their own prs.
+HERE'S WHERE IT QUIETLY SLIPS
+
+Point a general agent at a big diff and you get the usual failures: files it skips without telling you, comments on the wrong line, and a different verdict every time you rerun it.
+
+Alibaba's fix surprised me. They stopped letting the model decide everything. On their test of 200 real PRs, the same model then beat Claude Code on precision.
+
+Then I hit the number that changed how I'd use it. The best setup finds about 20% of the known issues. On PURPOSE.
+
+That sounds like a dealbreaker. I don't think it is, but only if you put it in the right spot in your workflow.
+
+So I wrote out the full loop on a feature branch, from the one command you run before pushing to the moment Claude Code fixes "only the findings it agrees with."
+
+There's also the flag that turns a review into a file your agent can read and act on, and the reason most problems never reach the PR at all.
+
+The whole loop is in the article below.

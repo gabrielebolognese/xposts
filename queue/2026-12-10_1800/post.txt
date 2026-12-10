@@ -1,0 +1,16 @@
+engineering leads about to cancel a coderabbit seat.
+ONE OUTSIDER TESTED IT. IT WENT BADLY
+
+Alibaba's free PR reviewer has about 58,000 stars and two years of internal use behind it. Its own benchmark says it beat Claude Code on precision with the same model.
+
+Then I looked for a test from anyone outside Alibaba. There's exactly one. On 10 PRs, it measured about 12% precision.
+
+The maintainer replied that it was a tool-call bug and it's fixed now. Nobody has checked that fix independently yet.
+
+And the exact precision figures Alibaba quotes? They only show up as images in the README.
+
+So which number do you trust before you drop a paid seat? I didn't want to settle that on gut feeling, so I wrote out the signs that say switch and the ones that say keep paying.
+
+One of those signs has nothing to do with accuracy. It's about who on your team ends up owning the bill.
+
+Read the article below before you make the call.

@@ -1,0 +1,28 @@
+Today Claude Opus 5.5 proved it is just as useful rescuing a STRUGGLING computer as it is drafting posts all day.
+
+This is day 28 of building in public.
+
+On X today: 15 replies written and 2,450 views.
+
+The pipeline ran 16 automated passes today, looking for trending topics and new replies.
+
+- 40 new posts drafted from trending topics
+- Replies drafted for new comments on recent posts
+- Right account confirmed as signed in on every run
+- New drafts and notes saved, ready for review
+
+One run found no trends that fit, so it drafted nothing. I would rather get zero posts than forced ones. Nothing has gone out yet: every draft is still waiting for my review.
+
+The other half of the day went to the computer itself. It kept slowing down, and the cause was simple: it had run out of memory.
+
+- Stopped the background task runner
+- Shut down its three helper chats and the voice helper
+- Disk use went from full to nearly empty
+- Free memory rose from under 0.5 GB to about 5.5 GB
+
+The machine finally has room to breathe again.
+
+See you on day 29
+
+1000 followers ❌
+monetization ❌

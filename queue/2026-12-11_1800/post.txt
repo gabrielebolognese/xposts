@@ -1,0 +1,16 @@
+claude code users who already hit their usage limits.
+THE "FREE" REVIEWER STILL SENDS A BILL
+
+Alibaba open-sourced the PR reviewer its own developers used for two years. Apache-2.0, zero dollars. I almost called it free and moved on.
+
+Then I read how it actually runs. There are two modes, and each one bills you in a different place.
+
+One sends the charge to a model provider. The other draws from the Claude Code or Codex plan you already pay for, and the README admits it in one plain sentence.
+
+And that "1/9 of the tokens" number everyone quotes? It only saves you money in ONE of the two modes.
+
+Pick the wrong mode and nothing breaks. You just find out at the end of the month, on a bill or a usage meter you weren't watching.
+
+Inside: the exact Claude Code commands for each route, the five settings I'd change on day one, and a command that reviews whole folders with no git history at all.
+
+Read the article below before your next review eats your limits.

@@ -1,0 +1,14 @@
+devs who want the cheapest model doing their code review.
+THE DOCS SET ONE RULE ABOUT THAT
+
+Alibaba's free PR reviewer lets you bring any model you like. That was the whole appeal for me: pick something cheap, cap the spend, stop paying per seat.
+
+Then I found the one rule the docs set for choosing a model. It isn't about price or size. It's about how the tool talks to the model on every single request.
+
+Here's why I didn't skip past it. The only test from outside Alibaba measured about 12% precision on 10 PRs, and the maintainer blamed a bug in that exact area. They say it's fixed. Nobody outside has checked yet.
+
+So picking a model isn't just about the cost. Get it wrong and you could end up with a cheap reviewer that quietly does a bad job, and you'd blame the tool.
+
+Inside: the rule, the command I'd run before letting it near a real PR, and the Claude Code route where you never pick a model at all.
+
+The rule is in the article below.

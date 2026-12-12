@@ -1,0 +1,27 @@
+Today Claude Opus 5.5 proved it can ship a new feature and fix an old bug while other work ran UNATTENDED in the background.
+
+This is day 30 of building in public.
+
+On X today: 7 replies written and 650 views.
+
+The chat bot can now listen. Send it a voice note of up to 3 minutes and it turns the speech into written text.
+
+I also fixed the missing-reply problem that kept biting me:
+
+- A reply counts as sent only once the chat app accepts it
+- The system waits up to 2 minutes before it restarts
+
+The brand-hunting tool ran unattended in several rounds, with the browser connected and the login check passing. It drafted replies for the targets and kept every draft, even from runs that came up a little short. The target list grew too, with three new brands and a batch of brand accounts.
+
+Then came the daily checks:
+
+- Trends: nothing fit, mostly Italian or K-pop topics
+- Recent posts: no replies yet, so nothing to answer
+- Social site: no security check or login wall this run
+
+The main video task kept running and is nearly done. The video and chat-server work stays paused, as I asked.
+
+See you on day 31
+
+1000 followers ❌
+monetization ❌

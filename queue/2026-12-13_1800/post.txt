@@ -1,0 +1,16 @@
+chatgpt and codex users
+NOBODY HAS EARNED A DOLLAR WITH ASTRA YET
+
+GPT-6.3 Astra came out on 11 December. So I didn't write a "here's what I made" post. I did the math instead, using only published Upwork rates.
+
+It comes to $4,100 a month from 4 offers and about 96 hours. That's a target you build, not a promise, and I show every number behind it.
+
+What surprised me most: the jobs that sound like the obvious fit for a new video model are some of the worst paid on Upwork.
+
+So one of the 4 offers uses the new video understanding without ever selling "AI video". The client pays for something else entirely.
+
+Another one costs about 6 cents per report in output tokens. The real cost is somewhere I couldn't find in OpenAI's launch post, and that's why one step has to come before you quote a price.
+
+For each offer you get the workflow, the prompts, the rate and where it comes from, and what it costs to run. There's also a 7-day plan to land the first client.
+
+The full breakdown is in the article below.

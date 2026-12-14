@@ -271,6 +271,87 @@ class BuildInPublic(unittest.TestCase):
         self.assertEqual(bip.day_number(date(2026, 11, 17)), 5)
         self.assertEqual(bip.day_number(date(2026, 11, 20)), 8)
 
+    DAY = {"calisthenics": True, "flashfx": False, "youtube": False, "studied": True, "bad_day": False, "goal": True,
+           "rating": 8, "notes": "push the calisthenics win but keep it humble and short"}
+    DONE = ("Recorded a calisthenics video and studied for 2 hours.\n\n- No FlashFX video today\n- No YouTube progress\n\n"
+            "The pipeline got a stricter checker. Every reply now carries a number.")
+
+    def test_day_answers_rules(self):
+        import bip
+        good = {"hook": self.GOOD["hook"], "done": self.DONE}
+        self.assertEqual(bip.problems(good, self.DAY), [])
+        missing = " | ".join(bip.problems({**good, "done": "Recorded a calisthenics video.\n\n- One\n\nA line. Two."}, self.DAY))
+        for want in ("Made a FlashFX video? no", "Went forward with a YouTube video? no", "Studied? yes"):
+            self.assertIn(want, missing)
+        leak = bip.problems({**good, "done": self.DONE + " A win, but keep it humble and short."}, self.DAY)  # 6 words
+        self.assertTrue(any("never text for the post" in p for p in leak), leak)
+        short = {"hook": "Today was a bad day.", "done": "No calisthenics, no FlashFX, no YouTube and no studying. Just bugs."}
+        self.assertNotIn("done: mix a list with sentences and paragraphs", bip.problems(short, {**self.DAY, "rating": 3}))
+        self.assertIn("done: mix a list with sentences and paragraphs", bip.problems(short, self.DAY))
+
+    def test_goal_line_and_rating_tone(self):
+        import bip
+        post = bip.assemble({"hook": "h.", "done": "d."}, 32, "18", "577", False)
+        self.assertIn("\n\nd.\n\nIf I repeated today for 300 days, I would not reach my goal.\n\nSee you on day 33", post)
+        self.assertEqual(bip.goal_line(True), "If I repeated today for 300 days, I would reach my goal.")
+        self.assertIn("Today was absolute garbage.", bip.tone(1, True)["TONE"])
+        self.assertIn("bad one", bip.tone(2, False)["HOOK_RULE"])
+        self.assertIn("ordinary", bip.tone(5, False)["TONE"])
+        self.assertIn("BUILDING", bip.tone(8, False)["HOOK_RULE"])
+        self.assertIn("still marked it a bad day", bip.tone(7, True)["TONE"])
+        self.assertEqual(bip.tone(1, False)["LENGTH"], "400 to 900")
+
+    def test_rating_one_opens_with_garbage_and_notes_reach_the_prompt(self):
+        import bip
+        from datetime import date
+        seen = []
+
+        def fake_call(role, work, name, text, schema=None):
+            seen.append(text)
+            return {"hook": "A model hook.", "done": "No calisthenics, no FlashFX, no YouTube, not even studying."}
+        day = {**self.DAY, "calisthenics": False, "studied": False, "rating": 1, "goal": False, "notes": "mention the fever"}
+        with unittest.mock.patch.object(bip.ai, "call", fake_call), \
+                unittest.mock.patch.object(bip, "load", lambda d: {}), \
+                unittest.mock.patch.object(bip, "recent_hooks", lambda d: []):
+            post = bip.write_post(date(2026, 12, 15), "the brief", "3", "120", Path(tempfile.mkdtemp()), day)
+        self.assertTrue(post.startswith("Today was absolute garbage.\n\nThis is day 33 of building in public."), post)
+        self.assertIn("If I repeated today for 300 days, I would not reach my goal.", post)
+        self.assertNotIn("fever", post)
+        self.assertIn("mention the fever", seen[0])
+        self.assertIn("rated today 1 out of 10", seen[0])
+        self.assertIn("- Made a calisthenics video? no", seen[0])
+
+    def test_form_answers(self):
+        import bip
+        day = bip.parse_day({"calisthenics": True, "goal": "no", "rating": "4", "notes": "  short  "})
+        self.assertEqual(day, {"calisthenics": True, "flashfx": False, "youtube": False, "studied": False, "bad_day": False,
+                               "goal": False, "rating": 4, "notes": "short"})
+        for body, want in (({"rating": 5}, "300 days"), ({"goal": "yes", "rating": 11}, "1 to 10"),
+                           ({"goal": "yes"}, "1 to 10"), ({"goal": "yes", "rating": 5, "notes": "x" * 2001}, "2000")):
+            with self.assertRaises(ValueError) as ctx:
+                bip.parse_day(body)
+            self.assertIn(want, str(ctx.exception))
+
+    def test_prefill_from_jarvis_stats(self):
+        import bip
+        from datetime import date
+        stats = {"days": ["2026-12-14", "2026-12-15"], "queues": [
+            {"id": "calisthenics", "platform": "IG", "made": [1, 2]}, {"id": "flashfx", "platform": "IG", "made": [3, 0]},
+            {"id": "yt-flashfx", "platform": "YT", "made": [0, 0]}, {"id": "gabryuniverse", "platform": "YT", "made": [0, 1]}]}
+
+        class Resp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return json.dumps(stats).encode()
+        with unittest.mock.patch.object(bip.urllib.request, "urlopen", lambda *a, **k: Resp()):
+            self.assertEqual(bip.prefill(date(2026, 12, 15)), {"calisthenics": True, "flashfx": False, "youtube": True})
+            self.assertEqual(bip.prefill(date(2026, 12, 20)), {})  # not in Jarvis's days: nothing pre-ticked
+
 
 class Trend(unittest.TestCase):
     def at(self, iso):

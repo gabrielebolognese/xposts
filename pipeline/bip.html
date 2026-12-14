@@ -11,10 +11,24 @@
   main { max-width: 560px; margin: 48px auto; padding: 0 16px; }
   h1 { font-size: 20px; margin: 0 0 24px; }
   label { display: block; margin: 0 0 16px; color: var(--muted); font-size: 14px; }
-  input { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px; font: inherit;
+  input, textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px; font: inherit;
           color: var(--fg); background: var(--bg); border: 1px solid var(--fg); border-radius: 0; }
+  textarea { resize: vertical; }
+  fieldset { margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--line); }
+  legend { padding: 0 6px; color: var(--fg); font-size: 14px; }
+  .check { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; color: var(--fg); font-size: 15px; cursor: pointer; }
+  .check input { display: inline-block; width: 18px; height: 18px; margin: 0; accent-color: var(--fg); }
+  .hint { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .hint:empty { display: none; }
+  .scale { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .scale label { margin: 0; cursor: pointer; }
+  .scale input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .scale span { display: block; width: 40px; padding: 6px 0; text-align: center; color: var(--fg); border: 1px solid var(--fg); }
+  .scale input:checked + span { color: var(--bg); background: var(--fg); }
+  .scale input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .ends { display: flex; justify-content: space-between; margin-top: 4px; color: var(--muted); font-size: 13px; }
   button { padding: 10px 24px; font: inherit; color: var(--bg); background: var(--fg); border: 0; cursor: pointer; }
-  button:disabled { opacity: .4; cursor: default; }
+  button:disabled, input:disabled + span { opacity: .4; cursor: default; }
   #status { margin: 24px 0 0; color: var(--muted); }
   #post { white-space: pre-wrap; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
   #post:empty { display: none; }
@@ -28,6 +42,26 @@
   <form id="form">
     <label>Replies you wrote today<input id="replies" type="number" min="0" step="1" required></label>
     <label>Views today<input id="views" type="number" min="0" step="1" required></label>
+    <fieldset>
+      <legend>Today</legend>
+      <label class="check"><input type="checkbox" id="calisthenics"> Made a calisthenics video?</label>
+      <label class="check"><input type="checkbox" id="flashfx"> Made a FlashFX video?</label>
+      <label class="check"><input type="checkbox" id="youtube"> Went forward with a YouTube video?</label>
+      <label class="check"><input type="checkbox" id="studied"> Studied?</label>
+      <label class="check"><input type="checkbox" id="bad_day"> Was it a bad day?</label>
+      <p class="hint" id="prefilled"></p>
+    </fieldset>
+    <fieldset>
+      <legend>If you replicated today for 300 days, would you reach your goal?</legend>
+      <label class="check"><input type="radio" name="goal" value="yes" required> Yes</label>
+      <label class="check"><input type="radio" name="goal" value="no"> No</label>
+    </fieldset>
+    <fieldset>
+      <legend>Rate the day</legend>
+      <div class="scale" id="scale"></div>
+      <div class="ends"><span>1 = absolute trash</span><span>10 = perfect</span></div>
+    </fieldset>
+    <label>Additional notes (instructions for writing the post, never shown in it)<textarea id="notes" rows="4" maxlength="2000"></textarea></label>
     <button id="go">Submit</button>
   </form>
   <p id="status"></p>
@@ -36,13 +70,35 @@
 </main>
 <script>
   const $ = (id) => document.getElementById(id);
+  const BOXES = ['calisthenics', 'flashfx', 'youtube', 'studied', 'bad_day'];
+  const touched = new Set();
   let shown = '';
+
+  $('scale').innerHTML = Array.from({ length: 10 }, (_, i) =>
+    `<label><input type="radio" name="rating" value="${i + 1}"${i ? '' : ' required'}><span>${i + 1}</span></label>`).join('');
+  for (const id of BOXES) $(id).addEventListener('change', () => touched.add(id));
+
+  // The video boxes start from what Jarvis counted as made today; every box stays the owner's to change
+  async function prefill() {
+    let p;
+    try { p = await (await fetch('/prefill')).json(); } catch { return; }
+    const ticked = [];
+    for (const [id, on] of Object.entries(p || {})) {
+      if (!touched.has(id) && !$(id).disabled) $(id).checked = !!on;
+      if (on) ticked.push(id === 'flashfx' ? 'FlashFX' : id === 'youtube' ? 'YouTube' : 'calisthenics');
+    }
+    if (Object.keys(p || {}).length) {
+      $('prefilled').textContent = ticked.length
+        ? `Pre-ticked from Jarvis (made today): ${ticked.join(', ')}. Change anything that is wrong.`
+        : 'Jarvis counted no videos made today. Tick what you did.';
+    }
+  }
 
   async function refresh() {
     let st;
     try { st = await (await fetch('/status')).json(); } catch { $('status').textContent = 'The runner is not answering.'; return; }
     const busy = ['working', 'queued', 'posted'].includes(st.status);
-    for (const id of ['replies', 'views', 'go']) $(id).disabled = busy;
+    for (const el of $('form').elements) el.disabled = busy;
     if (st.status === 'posted') {
       $('status').innerHTML = st.url ? `Posted: <a href="${st.url}" target="_blank">${st.url}</a>` : 'Posted.';
     } else if (st.status === 'error') {
@@ -61,13 +117,17 @@
   $('form').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('go').disabled = true;
+    const picked = (name) => (document.querySelector(`input[name="${name}"]:checked`) || {}).value;
+    const body = { replies: $('replies').value, views: $('views').value, goal: picked('goal'), rating: picked('rating'),
+                   notes: $('notes').value };
+    for (const id of BOXES) body[id] = $(id).checked;
     const res = await fetch('/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ replies: $('replies').value, views: $('views').value }) }).catch(() => null);
+      body: JSON.stringify(body) }).catch(() => null);
     if (!res || !res.ok) $('status').textContent = `Not sent: ${res ? (await res.json()).error : 'the runner is not answering'}.`;
     refresh();
   });
 
-  refresh();
+  refresh().then(prefill);
   setInterval(refresh, 2000);
 </script>
 </body>

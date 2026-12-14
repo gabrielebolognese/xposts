@@ -1,0 +1,4 @@
+4. It works with Claude Code, Codex, Cursor, OpenCode and others. As of v0.9.1, semble install detects your agents and lets you pick the setup: an MCP server, CLI instructions in AGENTS.md or CLAUDE.md, a dedicated sub-agent, or a skill.
+
+Want plain MCP in Claude Code instead? One line:
+claude mcp add semble -s user -- uvx --from "semble[mcp]" semble

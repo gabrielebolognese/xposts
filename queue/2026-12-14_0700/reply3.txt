@@ -1,0 +1,1 @@
+3. Is it accurate? The project tested ~1,250 queries over 63 repos in 19 languages. NDCG@10 scores: semble 0.856, CodeRankEmbed 0.839, ColGREP 0.693, ripgrep 0.126. It claims to match a code-specialized transformer while indexing ~950x faster and querying ~25x faster. These are self-reported results, not independent tests. Treat them as a strong signal, not proof.

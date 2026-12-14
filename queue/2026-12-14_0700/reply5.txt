@@ -1,0 +1,3 @@
+5. Worth knowing: you can pass a git URL, or several paths at once, and search related repos as one corpus. And semble savings shows how many tokens it has saved across all your searches.
+
+The catches: it's young and moves fast. v0.9.0 swapped BM25 for Shimmer, which raised NDCG@10 from 0.850 to 0.856 and cut index build time from 155 ms to 121 ms. It also returns snippets, so your agent may still open a file when it needs more context.

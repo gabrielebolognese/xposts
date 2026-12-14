@@ -1,0 +1,13 @@
+6. Setup guide:
+Go to GitHub and search for: MinishLab/semble
+Or do a web search for: Semble MinishLab code search
+
+It's MIT licensed, with no account or API key, and has 6,563 stars.
+
+1. Make sure you have Python >=3.10 and uv.
+2. Run: uv tool install semble
+3. Run: semble install
+4. Pick your agent and the integration you want (MCP, AGENTS.md or CLAUDE.md instructions, sub-agent or skill).
+5. On the first run it downloads the embedding model from Hugging Face. After that everything runs locally.
+6. Ask your agent something like "How is authentication handled?" and it gets snippets back instead of whole files.
+7. Run semble savings to see how many tokens you've saved.

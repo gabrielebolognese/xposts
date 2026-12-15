@@ -1,0 +1,16 @@
+ai content creators
+A FRUIT DATING SHOW HIT 300M VIEWS
+
+A banana in a navy suit, caught lying to two women. That kind of frame took an anonymous TikTok account past 3 million followers in nine days.
+
+The creator never said which tools they used. So I took the format apart and rebuilt the workflow with tools that can do this job today.
+
+What surprised me: AI alone barely moves the needle. Revid found AI videos are 8.2% of its 2026 index but only 4.7% of videos with over 1M views.
+
+So what made this one blow up? I count 7 reasons, and most copies miss at least one of them.
+
+It also burned out fast. The show ran 16 days before the creator posted "No more fruit love island". That ending changes how you should plan yours.
+
+Inside: the Claude prompts I'd use for the series bible and shot lists, a character sheet prompt, the shot length that keeps characters consistent, and the one thing you should NOT copy from the original.
+
+The full breakdown and the step by step build are in the article below.

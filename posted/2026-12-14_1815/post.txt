@@ -1,0 +1,27 @@
+Today Claude Opus 5.5 proved it can jump between code, video scripts and reply drafts in one day without ever losing FOCUS.
+
+This is day 32 of building in public.
+
+On X today: 18 replies written and 577 views.
+
+The chat bot got most of my attention today: one new feature and two fixes.
+
+- A quick chat command that unlocks super mode
+- No more loop asking which project I meant
+- Tables now become plain lists the chat app can show
+
+Super mode is ready to try on the phone next.
+
+Then I went back to the videos. All five scripts were rewritten around one simple shape: the problem, the fix, and an honest hope. I also started a ten second test video and wrote its example script.
+
+On the X side, the pipeline kept the reply queue full.
+
+- About fifty reply drafts from feed, lists and search
+- Fourteen more posts lined up for later rounds
+
+I also checked the trending topics for a fitting angle. Nothing matched on Sunday, so no replies were drafted for them.
+
+See you on day 33
+
+1000 followers ❌
+monetization ❌

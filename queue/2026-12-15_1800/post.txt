@@ -1,0 +1,16 @@
+ai video creators
+28 EPISODES IN 16 DAYS
+
+That's what the fruit dating show posted before the creator walked away. Almost two a day, 2 to 4 minutes each, with the same cast in every single one.
+
+I assumed generating the clips was the hard part. It isn't. The hard part is keeping Strawberina looking like Strawberina for 30 episodes without your audience noticing she changed.
+
+The original got mocked for exactly that: shifting colours, characters that looked different from shot to shot. It still averaged over 10 million views an episode.
+
+So I mapped out the version I'd actually run. There's one cap on every shot that I didn't expect to matter, and a Claude Code brief that flags continuity errors before a single clip gets generated.
+
+There's also a vote loop that turns your comment section into future episodes. The original ran it through a Google Form. I'd do it another way.
+
+And if you plan to script any of this through the Gemini API, there's a date in October you need to know about first.
+
+The full workflow is in the article below.

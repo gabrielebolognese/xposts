@@ -1,0 +1,7 @@
+5. Setup guide. Go to GitHub and search for: Alishahryar1/free-claude-code. Or search the web for: Free Claude Code FCC Alishahryar1.
+1. Install a coding agent first, like Claude Code or Codex.
+2. Copy the one-line installer for your OS from the README: a curl script for macOS and Linux, a PowerShell one for Windows. FCC pins Python 3.14.10. Read the script first if piping into a shell bothers you.
+3. Start the server: the launcher on Windows or macOS, or the server command from the README on Linux.
+4. In the Admin UI, add an NVIDIA NIM API key and leave MODEL on the default, or pick another model from the dropdown.
+5. Run fcc-claude for Claude Code or fcc-codex for Codex.
+6. For phone control, make sure you are on v6.19.80 or later before you connect the Telegram bot.

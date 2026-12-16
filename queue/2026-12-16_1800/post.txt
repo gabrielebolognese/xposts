@@ -1,0 +1,14 @@
+tiktok and faceless account builders
+EVERYONE COPIED THE WRONG PART
+
+An anonymous account got 300M views with a fruit dating show. Then a wave of creators did the obvious thing: they copied the fruit.
+
+Revid's TikTok index shows how quickly that filled up. AI fruit dramas went from 0.0011% of its videos in 2025 to 1.6% in 2026. Being the 500th fruit villa is a bad bet.
+
+Picking a different fruit doesn't fix it. The fruit was never what worked. There's a mechanism underneath it, and once you see it, you can point it at almost any cast you want.
+
+So I wrote the Claude prompt I'd use to pitch 10 fresh concepts built on that mechanism. I also added a 6-word test for picking the one worth making.
+
+There's a catch the copycats ignore too. The original borrowed a real show's name, and several of its episodes later vanished from the account. I'd remove that risk from mine on day one.
+
+The prompt, the test and the full build from series bible to daily posting are all in the article below.

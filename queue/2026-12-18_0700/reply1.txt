@@ -1,0 +1,5 @@
+1. You shipped code that AI wrote. Then an interviewer or a colleague asks why it's built that way, and you have no good answer.
+
+rederive is a coding agent skill for exactly that. It asks how you would build each part of your repo, so you work out the design decisions yourself. It won't explain things, on purpose.
+
+The repo was created on Oct 19, 2026 and had 2,624 GitHub stars when I checked.

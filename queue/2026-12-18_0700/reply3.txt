@@ -1,0 +1,5 @@
+3. Getting stuck is fine. It narrows the problem to a few approaches you can choose from. After 2 wrong answers in a row, it offers to sketch the problem for you.
+
+Once you solve one, it offers a reading list: the files and functions to open, in order, and the commit that added them. It doesn't show the code, so you read it yourself.
+
+It also notes where you struggled and what you worked out alone.

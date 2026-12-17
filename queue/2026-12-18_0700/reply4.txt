@@ -1,0 +1,7 @@
+4. It isn't only for your own code.
+
+Say you want to learn an open source project. Type /rederive, then paste the repo's GitHub URL after it. It clones the repo into your current folder and quizzes you on that one.
+
+Repos built with AI in a few big commits work too, because it doesn't trust commit messages.
+
+It installs in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and about 70 other agents.

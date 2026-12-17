@@ -1,0 +1,5 @@
+6. Before you install, know this: 2 of the 3 security scanners on its skills directory page pass it, but Snyk marks it as Fail with a critical prompt injection flag.
+
+On the other side, the skill tells your agent never to run the repo's own code, scripts or tests, and to write only in .rederive/. That folder stays out of your commits, and the README says there's no telemetry.
+
+I'd read the skill file first and start with a repo you trust.

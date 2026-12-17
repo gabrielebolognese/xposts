@@ -1,0 +1,21 @@
+7. Mini setup guide:
+
+1. Go to GitHub and search for: EricJujianZou/rederive
+Or search the web for: rederive Claude Code skill Eric Zou
+
+2. Make sure you have git, bash and python3. You also need Node.js for the install command.
+
+3. Open a terminal in your project and run:
+npx skills add EricJujianZou/rederive
+Add -g at the end if you want it in every project.
+
+4. Open your coding agent in that project and type:
+/rederive
+
+5. Answer each question in your own words before you look at the code.
+
+6. When you finish, read the log in the .rederive/ folder to see what to practice, then explain those parts out loud.
+
+The skill is free and MIT licensed, and commercial use is allowed. It runs inside your own agent, so your normal plan or usage costs still apply. The last update was merged on Nov 19, 2026.
+
+Start with the project you'd least like to be asked about.

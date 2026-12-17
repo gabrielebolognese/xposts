@@ -1,0 +1,7 @@
+5. Some things can spoil it:
+
+The map file in the .rederive/ folder has the answers. Don't open it until you're done.
+
+On Dec 15, a user reported that the suggestions shown while you answer can give the solution away. They pointed to .claude/settings.json as the place to disable them.
+
+On Windows, folders like dist/ and node_modules/ don't get filtered out in non-git projects. The fix is still an open pull request.

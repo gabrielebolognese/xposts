@@ -1,0 +1,7 @@
+2. Here's how a session goes.
+
+You type /rederive in your repo. A background agent maps the code while you answer.
+
+The map holds 5 to 10 problems, in the order the system would be built. For each one, it tells you what problem that part of the code solves and asks how you would build it.
+
+So you practice the question an interviewer would ask, on code you actually shipped.

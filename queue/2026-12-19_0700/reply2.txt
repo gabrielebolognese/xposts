@@ -1,0 +1,7 @@
+2. The desktop app plugs into Claude Code, Codex and other agents. The latest release is 0.5.2.
+
+Your agent draws its work on a canvas. Click a diagram, or a quote from the agent's trace, and you jump to the code behind it.
+
+The diff viewer cuts noise too. By default, large added functions are summarized as pseudocode, and tests and docs changes are collapsed or hidden.
+
+It's MIT-licensed, so commercial use is allowed. Remember to expand the tests before you approve.

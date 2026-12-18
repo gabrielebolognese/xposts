@@ -1,0 +1,5 @@
+1. A raw diff shows you which lines changed. It doesn't show how the pieces fit together or why your agent built it that way.
+
+Whiteboard has the agent explain the change visually, with diagrams that link down to the code. Its makers pitch it as code review for the 10k-line PR.
+
+There's a desktop app for local branches and a separate hosted web app for GitHub pull requests.

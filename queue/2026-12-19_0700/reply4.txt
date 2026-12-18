@@ -1,0 +1,6 @@
+4. Know the catches first:
+
+- The hosted app hit Show HN around December 17 and is still in beta. It's GitHub only and its source isn't public yet.
+- Any org member can read the agent transcripts on a pull request, and credentials are only removed on a best-effort basis.
+- The desktop app can't edit files, and anonymous telemetry is on until you turn it off in Settings.
+- AI writes the walkthroughs, so they can be wrong. Use them to find the code that matters, then read that code.

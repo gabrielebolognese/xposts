@@ -1,0 +1,17 @@
+5. Setup for the desktop app:
+
+1. Go to GitHub and search for: devdotfast/whiteboard (about 3.7k stars).
+2. On macOS, run:
+brew install --cask devdotfast/tap/whiteboard
+On Windows or Linux, use the download link in the README.
+3. Open the app and connect Claude Code or Codex from the welcome screen.
+4. Check out the branch you want to understand.
+5. Ask your agent to review your current branch against up-to-date main and open the result in Whiteboard.
+6. Click through the diagrams to the code before you approve anything.
+
+For GitHub pull requests, use the hosted app:
+
+1. Search the web for: Whiteboard devdotfast, and open the official website.
+2. Sign in and connect GitHub.
+3. Run the manual npx setup command from the quick start page in the docs. It asks before sharing sessions or changing anything.
+4. Restart your agent.

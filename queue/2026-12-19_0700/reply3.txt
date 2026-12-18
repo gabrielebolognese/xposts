@@ -1,0 +1,9 @@
+3. The desktop app is free. The hosted app has its own pricing:
+
+- Orgs with fewer than 5 people: free, with 100 reviews a month by Devbot, its hosted agent
+- Public repos with an open-source license: free
+- Team: free until January 31, then $20 per user per month
+
+For comparison, Graphite's Team plan is $40 per user per month, billed annually.
+
+Devbot writes the walkthrough but can't modify files or push code. If you use your own agent instead, its provider bills you separately.

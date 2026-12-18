@@ -1,0 +1,14 @@
+claude and claude code users
+19 SHOTS FOR 2.5 MINUTES OF FRUIT
+
+That's about what one episode of the AI fruit dating show takes if you rebuild it with today's video tools. The original averaged over 10 million views an episode.
+
+When I mapped out the build, I expected the video model to do most of the work. It doesn't. Most of the show gets made in plain text, in Claude, before a single frame exists.
+
+Every shot needs its characters, location, camera, one line of dialogue and the sound written out. Google's own Veo guide is specific about how two of those should be written, and most people never read it.
+
+Inside: the series bible prompt I'd run first, the prompt that splits an episode into shots of one exact length, and the folder brief I'd give Claude Code so a full week of episodes gets written in one sitting.
+
+There's also a rule for the very first shot and another for the very last one. Both go against how most people script a video.
+
+If you already pay for Claude, most of this show is in the article below.

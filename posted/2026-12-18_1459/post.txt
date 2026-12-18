@@ -1,0 +1,32 @@
+Today Claude Opus 5.5 kept up with a long list of small jobs without slowing down, but small jobs alone will not get me where I need to be.
+
+This is day 36 of building in public.
+
+On X today: 0 replies written and 265 views.
+
+Most of today went into the destruction video pipeline.
+
+- Sorted 60 old videos into 323 usable clips
+- Cut them into 37 shorts and one long video
+- Planned shot order and hooks for new videos
+- Clips now auto post to a chat server 3 times a day
+- Built a review app for the remaining videos
+
+On the film side, three full films went widescreen with new camera setups. Five more are fixed and exported, and three are fixed and waiting to export.
+
+The workout app got lighter: fewer sessions, more rest days, a fixed endless test, and only two pages left.
+
+- Cut the missed day reminders and extra jobs
+- Reply finder now picks posts by relevance
+- Job search now covers Veneto, skipping Milan
+- The monthly anniversary app is live
+- Fixed a status that showed my posting pipeline as stopped
+
+Away from the code, I made a FlashFX video, moved a YouTube video forward and studied. No calisthenics video today. An ordinary 5 out of 10, still climbing back, with a long way to go.
+
+If I repeated today for 300 days, I would not reach my goal.
+
+See you on day 37
+
+1000 followers ❌
+monetization ❌

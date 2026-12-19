@@ -1,0 +1,10 @@
+4. How a task can look:
+
+- Start a refactor with Claude Code at your desk, in its own Git worktree
+- Leave, and approve the next steps from your phone
+- Change models mid-thread, or let Claude hand a task to Codex
+- Review the diff, commit, push and open a pull request
+
+Web and desktop hide the Git actions by default, so turn them on.
+
+v0.1.17 also added /fork. Type it in the composer to start a new thread from the last completed agent reply.

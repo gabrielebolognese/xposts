@@ -1,0 +1,6 @@
+5. Know this before you use it remotely:
+
+- Your computer has to stay awake and running
+- By default, any device signed in to your T3 Connect account can connect. Turn on approval for new devices
+- Treat pairing links and codes as passwords. An independent review says a remote session is effectively shell access, and that T3 Connect is not end-to-end encrypted at the application level
+- It sends basic usage data, no prompts or file contents. Set DO_NOT_TRACK=1 to turn that off

@@ -1,0 +1,5 @@
+2. Change this first, or your phone will have nothing to approve.
+
+The latest stable version is v0.1.17, and the docs list Full access as the default for new threads. That mode runs commands and edits without asking you.
+
+Set the thread's permission mode to Supervised. The agent then asks for approval for commands and file changes.

@@ -1,6 +1,7 @@
-5. Know this before you use it remotely:
+5. What it costs: the plugins are free and MIT licensed, commercial use included. The models are not.
 
-- Your computer has to stay awake and running
-- By default, any device signed in to your T3 Connect account can connect. Turn on approval for new devices
-- Treat pairing links and codes as passwords. An independent review says a remote session is effectively shell access, and that T3 Connect is not end-to-end encrypted at the application level
-- It sends basic usage data, no prompts or file contents. Set DO_NOT_TRACK=1 to turn that off
+Claude Code isn't in Claude's Free plan. Pro is $20 billed monthly, or $17/month on annual billing ($200 up front). Codex needs its own access.
+
+Two alternatives to search on GitHub:
+- openai/codex-plugin-cc: OpenAI's own plugin, for code reviews and handing tasks to Codex
+- boyand/codex-review: multi-round Codex reviews of plans and implementations

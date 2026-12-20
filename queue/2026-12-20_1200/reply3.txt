@@ -1,0 +1,5 @@
+3. What it costs: T3 Code itself is free. You keep paying your own agent providers. It doesn't resell tokens, it drives the agents you're already signed in to.
+
+To reach your computer remotely, use your local network, Tailscale or their own service, T3 Connect.
+
+T3 Connect is free for up to 3 host machines per account. Phones and browsers don't count. Linking a paid T3 Chat account raises that to 10 (Pro) or 100 (Premier).

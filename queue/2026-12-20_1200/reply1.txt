@@ -1,0 +1,5 @@
+1. The app is T3 Code. Your agent asks for permission, you're in another room, and the work just sits there until you get back.
+
+T3 Code runs the coding agents on your own machine and puts them in one interface. Desktop, web, iOS and Android all show the same threads, so you can answer from wherever you are.
+
+It works with Claude Code, Codex, OpenCode and any ACP agent. The code is MIT licensed and the repo has 105,793 GitHub stars.

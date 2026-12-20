@@ -1,5 +1,7 @@
-3. What it costs: T3 Code itself is free. You keep paying your own agent providers. It doesn't resell tokens, it drives the agents you're already signed in to.
+3. Once the plan holds up, the plugin's exec command builds it.
 
-To reach your computer remotely, use your local network, Tailscale or their own service, T3 Connect.
+Each task in the plan gets its own subagent with a fresh context, so task five isn't dragging along everything from task one. It commits after each task and retries on failure.
 
-T3 Connect is free for up to 3 host machines per account. Phones and browsers don't count. Linking a paid T3 Chat account raises that to 10 (Pro) or 100 (Premier).
+Since planning v3.12.0 there's also a subagent_model setting. It picks the model for every exec subagent, so you can decide what the build runs on.
+
+When Codex is called in to review during exec, it runs in a read-only sandbox.

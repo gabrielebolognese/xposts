@@ -1,10 +1,5 @@
-4. How a task can look:
+4. Know this before you run exec: its subagents use bypassPermissions. They work without permission prompts and won't stop to ask you anything.
 
-- Start a refactor with Claude Code at your desk, in its own Git worktree
-- Leave, and approve the next steps from your phone
-- Change models mid-thread, or let Claude hand a task to Codex
-- Review the diff, commit, push and open a pull request
+So start from a feature branch. Exec will ask whether to run there or in an isolated worktree. Pick the worktree, then read the commits before you merge.
 
-Web and desktop hide the Git actions by default, so turn them on.
-
-v0.1.17 also added /fork. Type it in the composer to start a new thread from the last completed agent reply.
+Also check your version. Planning v3.12.2 removed an unsupported Codex option that made the Codex review in exec fail before it started.

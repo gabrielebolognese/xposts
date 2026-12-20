@@ -1,5 +1,5 @@
-1. The app is T3 Code. Your agent asks for permission, you're in another room, and the work just sits there until you get back.
+1. A bad plan is cheap to fix while it's still text. Once the code is written, you're paying for it twice.
 
-T3 Code runs the coding agents on your own machine and puts them in one interface. Desktop, web, iOS and Android all show the same threads, so you can answer from wherever you are.
+cc-thingz is a plugin marketplace for Claude Code (506 stars on GitHub). Its planning plugin can send Claude's plan to an external reviewer before implementation starts. Codex is the default.
 
-It works with Claude Code, Codex, OpenCode and any ACP agent. The code is MIT licensed and the repo has 105,793 GitHub stars.
+There are seven plugins in the set, but they're independent. For this workflow you only need the one called planning.

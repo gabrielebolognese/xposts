@@ -1,0 +1,9 @@
+5. Know this before you install:
+
+- It's a beta. It went up on Show HN on December 22, and the author says the UX may be rough in some places.
+- No Windows build yet. It's listed as coming soon.
+- Intel Macs aren't supported.
+- GitHub Enterprise isn't supported yet.
+- They don't accept pull requests. The public repo is a mirror of a private one.
+
+I'd try it on a side project before moving your main work over.

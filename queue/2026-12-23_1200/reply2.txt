@@ -1,0 +1,9 @@
+2. What working in it looks like:
+
+You type a task. That 1 prompt gives you a generated branch name, a new git worktree and an agent running inside it.
+
+When it's done, open the diff. Click a line, leave a comment, and it goes straight back to the agent that wrote the change.
+
+Then commit, push and open the pull request in the same flow. You can edit the commit message and PR description before you approve each step.
+
+Long job? Run the agent on a Linux server over SSH. It keeps going after you close your laptop.

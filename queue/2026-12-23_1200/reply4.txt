@@ -1,0 +1,7 @@
+4. Don't skip the sandbox. It's a choice you make per space, and without one nothing stops an agent from reading your keys or pushing on its own.
+
+On a Mac, the macOS sandbox blocks writes outside the worktree. It also blocks reads of your SSH keys, cloud credentials and the Keychain.
+
+On Linux, use Docker. Get v0.2.5 for this, because it lets agents start in Docker on more Linux systems.
+
+Inside a sandbox, git is read-only by default, so commits and pushes still need your approval.

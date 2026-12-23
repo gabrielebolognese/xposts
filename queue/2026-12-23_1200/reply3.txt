@@ -1,0 +1,5 @@
+3. Running many worktrees means deleting many worktrees, sometimes with work still in them.
+
+Bento asks again before it deletes uncommitted files. After you remove a worktree, you get an Undo button for 10 seconds.
+
+Missed it? Go to Settings and restore the worktree from there. You have 7 days, and your uncommitted files are kept in the trash for that time too.

@@ -1,0 +1,18 @@
+creators using ai to post more
+MY PIPELINE CHECKED 391 TOOLS AND DROPPED 340.
+
+That was a single run on my PC. Every morning it hunts for new Claude Code and Codex tools, scores them, and only the best one becomes a post.
+
+The searching is the cheap part. The value is in what gets thrown away.
+
+With our own posts, it's easy to do the exact opposite. More ideas, more drafts, more publishing, and the hope that one of them lands.
+
+So I looked at what really happens to a post in its first round on TikTok, Instagram and X. Who sees it, what gets measured, and what decides if there is a second round.
+
+If you don't know how that round works, AI just helps you fail it faster.
+
+One account in the data I found had 157 followers and a video with 287,238 views. I also explain why that number should NOT get you too excited, which is the part people usually leave out.
+
+And there is one sentence I would write before opening any AI tool. If you can't finish it, the post shouldn't exist.
+
+That sentence, and the full loop I'd build around it from zero, is in the article under this post.

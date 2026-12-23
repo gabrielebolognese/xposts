@@ -1,0 +1,7 @@
+6. What it won't do for you:
+
+- Opus 5.6 requires 30-day data retention, except for eligible organizations. No code edit changes that.
+- It doesn't activate for code that imports other AI SDKs, such as OpenAI.
+- The pull request for the public repo's December 22 update says nothing was run against the live API, and the SDK examples were not compiled or run.
+
+So treat its output as a draft and run your own tests.

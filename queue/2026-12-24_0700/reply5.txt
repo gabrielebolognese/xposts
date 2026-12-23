@@ -1,8 +1,9 @@
-5. Check the bill before you pick a model. API prices per million tokens:
+5. Know this before you install:
 
-Opus 5.6: $4 input, $20 output
-Sonnet 5.6: $2 input, $10 output
+- It's a beta. It went up on Show HN on December 22, and the author says the UX may be rough in some places.
+- No Windows build yet. It's listed as coming soon.
+- Intel Macs aren't supported.
+- GitHub Enterprise isn't supported yet.
+- They don't accept pull requests. The public repo is a mirror of a private one.
 
-Both have a 1M context window.
-
-To see where your spend goes, type /claude-api and ask it to profile your API costs. It looks at things like prompt caching, unneeded tokens, batch processing and effort, and proposes savings one change at a time. Needs 2.1.247 or later.
+I'd try it on a side project before moving your main work over.

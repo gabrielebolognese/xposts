@@ -1,0 +1,8 @@
+5. Check the bill before you pick a model. API prices per million tokens:
+
+Opus 5.6: $4 input, $20 output
+Sonnet 5.6: $2 input, $10 output
+
+Both have a 1M context window.
+
+To see where your spend goes, type /claude-api and ask it to profile your API costs. It looks at things like prompt caching, unneeded tokens, batch processing and effort, and proposes savings one change at a time. Needs 2.1.247 or later.

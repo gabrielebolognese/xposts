@@ -1,9 +1,7 @@
-2. What working in it looks like:
+2. There are 2 versions of the interview:
 
-You type a task. That 1 prompt gives you a generated branch name, a new git worktree and an agent running inside it.
+grill-with-docs is for code projects. It also builds a shared glossary and records your architecture decisions.
 
-When it's done, open the diff. Click a line, leave a comment, and it goes straight back to the agent that wrote the change.
+grill-me is for plans that aren't code.
 
-Then commit, push and open the pull request in the same flow. You can edit the commit message and PR description before you approve each step.
-
-Long job? Run the agent on a Linux server over SSH. It keeps going after you close your laptop.
+The agent numbers its questions and gives a recommended answer for each, so you can often just agree or correct it. It's told not to act until you confirm you both understand the same thing.

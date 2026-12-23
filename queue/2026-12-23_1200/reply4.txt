@@ -1,7 +1,7 @@
-4. Don't skip the sandbox. It's a choice you make per space, and without one nothing stops an agent from reading your keys or pushing on its own.
+4. You don't have to adopt the whole workflow. 20 of the skills are for engineering, and you can pick just the ones you need:
 
-On a Mac, the macOS sandbox blocks writes outside the worktree. It also blocks reads of your SSH keys, cloud credentials and the Keychain.
+tdd: writes code in a red-green-refactor loop
+diagnosing-bugs: a strict loop for hard bugs and slowdowns
+code-review: checks your repo standards and the spec in parallel
 
-On Linux, use Docker. Get v0.2.5 for this, because it lets agents start in Docker on more Linux systems.
-
-Inside a sandbox, git is read-only by default, so commits and pushes still need your approval.
+My pick from the productivity side is handoff. It compacts the conversation into a document so another agent can continue the work.

@@ -1,7 +1,19 @@
-6. What it won't do for you:
+6. Mini setup guide
 
-- Opus 5.6 requires 30-day data retention, except for eligible organizations. No code edit changes that.
-- It doesn't activate for code that imports other AI SDKs, such as OpenAI.
-- The pull request for the public repo's December 22 update says nothing was run against the live API, and the SDK examples were not compiled or run.
+Go to GitHub and search for: ThreeDotsLabs/bento
+Or search the web for: Bento Three Dots Labs
 
-So treat its output as a draft and run your own tests.
+1. Have Claude Code, Codex or OpenCode ready. Bento uses their official CLIs and your existing login.
+
+2. On a Mac (Apple silicon, macOS 12 or later), run:
+brew install --cask threedotslabs/tap/bento
+
+3. On Linux (amd64 or arm64, glibc 2.28 or later), copy the one-line install command from the README.
+
+4. Choose a sandbox for your space: the macOS sandbox on a Mac, Docker on Linux.
+
+5. Anonymous usage counts are on by default. They contain numbers only, never code or prompts. To stop them, go to Settings > Analytics.
+
+6. Type one small task and let the agent run. When it turns red in the Agents list, answer it.
+
+7. Read the diff, comment on any line you want changed, then approve the commit, push and pull request.

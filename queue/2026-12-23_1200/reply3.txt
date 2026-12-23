@@ -1,5 +1,10 @@
-3. Running many worktrees means deleting many worktrees, sometimes with work still in them.
+3. The interview is only the start. v1.3.2 lists 27 skills, and these pick up where it ends.
 
-Bento asks again before it deletes uncommitted files. After you remove a worktree, you get an Undo button for 10 seconds.
+Say you're adding team invites to your app. Run these in order:
 
-Missed it? Go to Settings and restore the worktree from there. You have 7 days, and your uncommitted files are kept in the trash for that time too.
+grill-with-docs: settles the details
+to-spec: turns the chat into a spec on your issue tracker
+to-tickets: splits the spec into tickets
+implement: builds them
+
+Switch to a separate branch before the last step. The implement skill commits to whatever branch you're on.

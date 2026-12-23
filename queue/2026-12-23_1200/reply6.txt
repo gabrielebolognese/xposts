@@ -1,19 +1,21 @@
-6. Mini setup guide
+6. Go to GitHub and search for: mattpocock/skills (about 355.7k stars)
 
-Go to GitHub and search for: ThreeDotsLabs/bento
-Or search the web for: Bento Three Dots Labs
+1. Install it. Use one method per agent, or you get every skill twice.
 
-1. Have Claude Code, Codex or OpenCode ready. Bento uses their official CLIs and your existing login.
+Claude Code:
+claude plugin install mattpocock-skills@claude-plugins-official
 
-2. On a Mac (Apple silicon, macOS 12 or later), run:
-brew install --cask threedotslabs/tap/bento
+Codex:
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
 
-3. On Linux (amd64 or arm64, glibc 2.28 or later), copy the one-line install command from the README.
+Cursor, OpenCode, Windsurf and others:
+npx skills@latest add mattpocock/skills
 
-4. Choose a sandbox for your space: the macOS sandbox on a Mac, Docker on Linux.
+2. Open your agent in the project and run the setup-matt-pocock-skills skill once per repo. In Claude Code, type a slash before the skill name. Choose your issue tracker, triage labels and docs location.
 
-5. Anonymous usage counts are on by default. They contain numbers only, never code or prompts. To stop them, go to Settings > Analytics.
+3. Before your next feature, run grill-with-docs and describe what you want to build.
 
-6. Type one small task and let the agent run. When it turns red in the Agents list, answer it.
+4. Answer the questions, correct the bad suggestions, then confirm. Only then let it build.
 
-7. Read the diff, comment on any line you want changed, then approve the commit, push and pull request.
+The skills are free under the MIT license, commercial use included. Your Claude Code or Codex usage is billed separately.

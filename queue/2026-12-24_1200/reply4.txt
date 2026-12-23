@@ -1,0 +1,5 @@
+4. Code is only half of a model switch. Your prompts may still carry instructions written for older models.
+
+Type /claude-api and ask it to audit your prompts for them.
+
+It flags those instructions in your prompts, skills and tool descriptions, then proposes fixes as a diff you can review. Needs Claude Code 2.1.221 or later.

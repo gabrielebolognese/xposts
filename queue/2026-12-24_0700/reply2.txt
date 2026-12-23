@@ -1,5 +1,9 @@
-2. The command comes from claude-api, Anthropic's own skill. It ships with Claude Code, so there is nothing to install.
+2. What working in it looks like:
 
-The Opus 5.6 and Sonnet 5.6 guidance arrived in Claude Code 2.1.354 on December 21. On an older version, update first.
+You type a task. That 1 prompt gives you a generated branch name, a new git worktree and an agent running inside it.
 
-It also activates by itself when your project imports an Anthropic SDK. Rust projects are covered since 2.1.352.
+When it's done, open the diff. Click a line, leave a comment, and it goes straight back to the agent that wrote the change.
+
+Then commit, push and open the pull request in the same flow. You can edit the commit message and PR description before you approve each step.
+
+Long job? Run the agent on a Linux server over SSH. It keeps going after you close your laptop.

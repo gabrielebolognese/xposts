@@ -1,0 +1,3 @@
+Your Opus 5.6 swap can return 400 errors. Claude Code already has a command that lists what breaks.
+
+The check, the migration and what it won't fix:

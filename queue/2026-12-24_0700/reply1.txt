@@ -1,0 +1,7 @@
+1. If you change only the model ID, requests that work on your current model can return a 400 error on Opus 5.6.
+
+So check before you touch anything. Open your project in Claude Code and type:
+
+/claude-api list what breaks moving to claude-opus-5-6. Don't edit code.
+
+You get the list of problems first and decide what to do with it.

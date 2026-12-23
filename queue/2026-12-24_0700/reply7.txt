@@ -1,0 +1,12 @@
+7. Setup from zero:
+
+To read the source, go to GitHub and search for: anthropics/skills (211,058 stars for the whole repo). The skill is Apache 2.0. For the docs, search the web for: Claude API skill Claude Code
+
+1. Get Claude Code access. It is not in the $0 Free plan. Claude Pro includes it at $20 billed monthly, or $17 a month with annual billing ($200 up front).
+2. Update Claude Code to 2.1.354 or later. The skill is already inside.
+3. Commit your code and open the project in Claude Code.
+4. List the problems:
+/claude-api list what breaks moving to claude-opus-5-6. Don't edit code.
+5. Run the migration:
+/claude-api migrate this project to claude-opus-5-6
+6. Review the diff, go through the checklist and run your tests before you ship.

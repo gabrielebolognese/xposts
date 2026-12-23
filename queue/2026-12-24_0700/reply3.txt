@@ -1,0 +1,9 @@
+3. Happy with the list? Commit your code, then let it do the edits.
+
+For Opus 5.6:
+/claude-api migrate this project to claude-opus-5-6
+
+For Sonnet 5.6:
+/claude-api migrate this project to claude-sonnet-5-6
+
+If the scope is unclear, it asks before it edits. It ends with a checklist of what to verify yourself: usually integration tests, prompts that control length, and new cost and rate limit baselines.

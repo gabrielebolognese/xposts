@@ -1,0 +1,20 @@
+7. Mini setup guide
+
+Find it: go to GitHub and search for microsoft/tui-test. Or search the web for microsoft tui-test and open the official website.
+
+Step 1: Install the CLI. Open the install page in the official docs and copy the one-line command for your system. There's one for macOS and Linux and one for Windows. Releases cover x86_64 and ARM64.
+
+Step 2: Add the agent skill:
+tui-test skill --add
+Choose .claude for Claude Code, or .agents for Codex and GitHub Copilot.
+
+You can also add the skill with npx:
+npx skills add microsoft/tui-test --skill tui-test
+
+Step 3: Open your project in the agent and paste:
+"Use the tui-test skill. Run my CLI in a session named demo, go through the main flow, check each screen and save a GIF recording."
+
+Step 4: Watch it live from another terminal:
+tui-test monitor
+
+Step 5: Open the GIF. If a screen looks wrong, tell the agent which one and ask for a new recording after the fix.

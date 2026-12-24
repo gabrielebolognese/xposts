@@ -1,0 +1,8 @@
+3. Recording is off by default, so you have to ask for it.
+
+Put this rule in your Claude Code or Codex instructions file:
+"A CLI change is not done until you have run the app with tui-test and saved a GIF of the full flow."
+
+You get 4 output types: GIF, APNG, MP4 or an asciinema .cast file. MP4 needs ffmpeg on your PATH, so GIF is the easier start.
+
+Look through a recording before you share it. It can contain terminal text, environment output and window titles.

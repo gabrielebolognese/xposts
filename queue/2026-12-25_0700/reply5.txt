@@ -1,0 +1,7 @@
+5. Once the flow works, turn it into a test so it stays working.
+
+tui-test has libraries for 6 languages: Rust, Python, JavaScript, Go, C and C++. They plug into the test runner you already use.
+
+The tests run headlessly in CI on Linux, macOS and Windows, with no desktop session needed.
+
+You can ask your agent: "Turn the flow you just recorded into an end-to-end test with the tui-test library, using our existing test runner."

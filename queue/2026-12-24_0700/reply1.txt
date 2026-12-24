@@ -1,7 +1,5 @@
-1. The app is Bento, by Three Dots Labs. It puts an agent manager and a full IDE in one window, for Claude Code, Codex and OpenCode.
+1. After Claude Code answers you, it sends another short request just to write that gray text in your input box. The official docs confirm it.
 
-Its Agents list turns an agent red when it's waiting on you for an answer, a permission or a review. You stop clicking through terminals to find out who needs you.
+Each one is small: mostly cache reads plus a few output tokens. But automatic session titles and idle recaps use tokens in the background too.
 
-It's open source (GPL-3.0), needs no account and has 118 GitHub stars so far.
-
-The app is free, the agents are not included. You use your own Claude or ChatGPT plan, or API keys.
+In one three-prompt chat measured by a developer, plain Claude Code sent 7 requests and used about 85K tokens.

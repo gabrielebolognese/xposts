@@ -1,19 +1,18 @@
-6. Mini setup guide
+6. Setup guide. Go to GitHub and search for: JacobTheJacobs/claude-lean
+Or search the web for: claude-lean npm
 
-Go to GitHub and search for: ThreeDotsLabs/bento
-Or search the web for: Bento Three Dots Labs
+1. Check your system. It supports macOS and Linux only, and needs Node.js 18 or later, plus Python and bash.
 
-1. Have Claude Code, Codex or OpenCode ready. Bento uses their official CLIs and your existing login.
+2. See your current usage:
+npx claude-lean report
 
-2. On a Mac (Apple silicon, macOS 12 or later), run:
-brew install --cask threedotslabs/tap/bento
+3. Install it:
+npx claude-lean init
 
-3. On Linux (amd64 or arm64, glibc 2.28 or later), copy the one-line install command from the README.
+4. Do you have Google's agy CLI installed? Then web searches will run through Google on your own quota. To avoid that, use this instead of step 3:
+npx claude-lean init --no-agy
 
-4. Choose a sandbox for your space: the macOS sandbox on a Mac, Docker on Linux.
+5. Open a new Claude Code session and check that the gray suggestions are gone.
 
-5. Anonymous usage counts are on by default. They contain numbers only, never code or prompts. To stop them, go to Settings > Analytics.
-
-6. Type one small task and let the agent run. When it turns red in the Agents list, answer it.
-
-7. Read the diff, comment on any line you want changed, then approve the commit, push and pull request.
+6. Want everything back? Remove it with:
+npx claude-lean uninstall

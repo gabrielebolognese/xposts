@@ -1,7 +1,7 @@
-4. Don't skip the sandbox. It's a choice you make per space, and without one nothing stops an agent from reading your keys or pushing on its own.
+4. See where your own usage goes before you change anything:
 
-On a Mac, the macOS sandbox blocks writes outside the worktree. It also blocks reads of your SSH keys, cloud credentials and the Keychain.
+npx claude-lean report
 
-On Linux, use Docker. Get v0.2.5 for this, because it lets agents start in Docker on more Linux systems.
+It reads the session logs on your machine, sends nothing, and estimates your weekly cost at API list prices. Version 0.3.10 added prices for Opus 5.6 and Sonnet 5.6.
 
-Inside a sandbox, git is read-only by default, so commits and pushes still need your approval.
+Run it once now, install, work normally for a week, then run it again. Your workload changes from week to week, so treat the difference as a rough guide.

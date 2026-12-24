@@ -1,9 +1,7 @@
-5. Know this before you install:
+5. Don't want another tool? You can do the main part by hand. Open the environment variables page in the official Claude Code docs.
 
-- It's a beta. It went up on Show HN on December 22, and the author says the UX may be rough in some places.
-- No Windows build yet. It's listed as coming soon.
-- Intel Macs aren't supported.
-- GitHub Enterprise isn't supported yet.
-- They don't accept pull requests. The public repo is a mirror of a private one.
+Find the variable for prompt suggestions and set it to false. The gray suggestions stop.
 
-I'd try it on a side project before moving your main work over.
+The one that disables terminal titles also skips the background request that names your session.
+
+Claude Lean goes further if you have lots of skills: it caps each skill description at 200 characters. The full skill still loads when it's needed.

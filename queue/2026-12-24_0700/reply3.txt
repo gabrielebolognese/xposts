@@ -1,5 +1,10 @@
-3. Running many worktrees means deleting many worktrees, sometimes with work still in them.
+3. With it on, the same three-prompt chat took 4 requests and about 40K tokens, 53% fewer. Don't expect that on real work.
 
-Bento asks again before it deletes uncommitted files. After you remove a worktree, you get an Undo button for 10 seconds.
+The author's bigger test, 33 coding tasks on Sonnet 4.6:
 
-Missed it? Go to Settings and restore the worktree from there. You have 7 days, and your uncommitted files are kept in the trash for that time too.
+Plain: $24.78, 135 minutes
+Lean: $22.65, 103 minutes
+
+That's about 8.6% cheaper, with 20 tasks solved either way.
+
+These are the author's own numbers, and they note the same task can cost 2-5x more from one run to the next.

@@ -1,0 +1,9 @@
+2. The agent uses your app much like you would. It waits for text to show up on screen, then clicks it.
+
+Click a button in a session named demo:
+tui-test --session demo click text "Continue"
+
+Save what's on screen as an SVG:
+tui-test --session demo screenshot -o result.svg
+
+There are 4 terminal engines to pick from: Alacritty (the default), Ghostty, Rio and xterm.js.

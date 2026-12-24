@@ -1,9 +1,9 @@
-2. What working in it looks like:
+2. That developer built Claude Lean, a small installer that switches these extras off for you. It's free, MIT licensed and has 506 stars on GitHub.
 
-You type a task. That 1 prompt gives you a generated branch name, a new git worktree and an agent running inside it.
+Run this in your terminal:
 
-When it's done, open the diff. Click a line, leave a comment, and it goes straight back to the agent that wrote the change.
+npx claude-lean init
 
-Then commit, push and open the pull request in the same flow. You can edit the commit message and PR description before you approve each step.
+It turns off prompt suggestions, session titles, recaps, subagent progress summaries and goal check-ins. Your existing config is backed up during the install.
 
-Long job? Run the agent on a Linux server over SSH. It keeps going after you close your laptop.
+If you actually use any of those features, you'll miss them.

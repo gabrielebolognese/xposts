@@ -1,9 +1,5 @@
-2. The agent uses your app much like you would. It waits for text to show up on screen, then clicks it.
+2. The command comes from claude-api, Anthropic's own skill. It ships with Claude Code, so there is nothing to install.
 
-Click a button in a session named demo:
-tui-test --session demo click text "Continue"
+The Opus 5.6 and Sonnet 5.6 guidance arrived in Claude Code 2.1.354 on December 21. On an older version, update first.
 
-Save what's on screen as an SVG:
-tui-test --session demo screenshot -o result.svg
-
-There are 4 terminal engines to pick from: Alacritty (the default), Ghostty, Rio and xterm.js.
+It also activates by itself when your project imports an Anthropic SDK. Rust projects are covered since 2.1.352.

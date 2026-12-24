@@ -1,7 +1,7 @@
-1. An agent can write a terminal menu, say it's done, and never open it. You find out when you run it yourself.
+1. If you change only the model ID, requests that work on your current model can return a 400 error on Opus 5.6.
 
-tui-test fixes that. It's an open-source tool from Microsoft that lets the agent run your app in a real shell session, read the screen, use the app and record what happened.
+So check before you touch anything. Open your project in Claude Code and type:
 
-It works with full-screen terminal apps too, not only simple commands.
+/claude-api list what breaks moving to claude-opus-5-6. Don't edit code.
 
-It's free under the MIT license, commercial use included. The repo had 345 GitHub stars when I checked, so it's still early.
+You get the list of problems first and decide what to do with it.

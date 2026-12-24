@@ -1,0 +1,7 @@
+1. An agent can write a terminal menu, say it's done, and never open it. You find out when you run it yourself.
+
+tui-test fixes that. It's an open-source tool from Microsoft that lets the agent run your app in a real shell session, read the screen, use the app and record what happened.
+
+It works with full-screen terminal apps too, not only simple commands.
+
+It's free under the MIT license, commercial use included. The repo had 345 GitHub stars when I checked, so it's still early.

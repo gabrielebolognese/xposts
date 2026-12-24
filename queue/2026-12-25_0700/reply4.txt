@@ -1,8 +1,5 @@
-4. You don't have to wait for the GIF. While the agent works, open another terminal and run:
-tui-test monitor
+4. Code is only half of a model switch. Your prompts may still carry instructions written for older models.
 
-It shows the active session live. Add --interactive if you want to type or click in it yourself.
+Type /claude-api and ask it to audit your prompts for them.
 
-This only works for sessions started from the CLI, not from the libraries.
-
-Slow build in the middle of your demo? Version 0.1.2 added pause and resume for recordings like GIFs, so you can leave the wait out.
+It flags those instructions in your prompts, skills and tool descriptions, then proposes fixes as a diff you can review. Needs Claude Code 2.1.221 or later.

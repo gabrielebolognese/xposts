@@ -1,9 +1,5 @@
-3. Happy with the list? Commit your code, then let it do the edits.
+3. Running many worktrees means deleting many worktrees, sometimes with work still in them.
 
-For Opus 5.6:
-/claude-api migrate this project to claude-opus-5-6
+Bento asks again before it deletes uncommitted files. After you remove a worktree, you get an Undo button for 10 seconds.
 
-For Sonnet 5.6:
-/claude-api migrate this project to claude-sonnet-5-6
-
-If the scope is unclear, it asks before it edits. It ends with a checklist of what to verify yourself: usually integration tests, prompts that control length, and new cost and rate limit baselines.
+Missed it? Go to Settings and restore the worktree from there. You have 7 days, and your uncommitted files are kept in the trash for that time too.

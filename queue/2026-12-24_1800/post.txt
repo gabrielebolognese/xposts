@@ -1,0 +1,18 @@
+people posting on x every day
+X PUBLISHED THE CODE THAT RANKS YOUR POSTS.
+
+It has been out since 20 January 2026. The repository sits at 34.9k stars and anyone can open it, so there is no reason to keep guessing what it looks at.
+
+Before a post reaches you, a model tries to predict what you will do with it. It has a whole list of possible reactions, and some of them count against the person who wrote it.
+
+I wanted to know if one thing was on that list: the number on your profile that everybody checks first.
+
+The answer changes where I would put my time if I had to start again with nobody watching.
+
+The code also has a rule for something many of us do on a motivated day: publishing several posts in a row. If that's your routine, you want to know what happens to the second one.
+
+And X is only one piece. Instagram has a toggle that changes who sees your Reel first. If you're small and have never touched it, you're skipping the most useful test you can get.
+
+Not all of it is good news for small accounts. I left that part in, because a plan built without it points you at the wrong work.
+
+What I found, and the routine I'd run with AI from zero, is waiting in the article below.

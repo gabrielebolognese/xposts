@@ -1,0 +1,36 @@
+Today Claude was fast and CAREFUL at the same time, rehearsing on fake pages before going near a real one.
+
+This is day 43 of building in public.
+
+On X today: 150 replies written and 1,456 views.
+
+Merry Christmas to everyone reading this! I still built today, and it was a good day.
+
+The main build: one desktop shortcut now runs every automation I have, in a single window that minimizes itself while it works.
+
+The automations moved forward too:
+- Reddit is now set to click Post by itself
+- It handles a second community with a multi-step flair
+- The DeviantArt steps are fully taught
+- A second gifs automation has its own video folder
+
+I also built an Italian version of my reply tool. It copies the style of my auto replies, and the clicking tool now knows the Italian button labels.
+
+Another new tool blacks out videos and hands back numbered copies with the sound kept.
+
+Away from the tools, the day looked like this:
+- Calisthenics video: made
+- FlashFX video: made
+- YouTube video: no progress
+- Studying: none
+
+I approved four waiting scripts and kept drafting replies to new posts across the day. My monster truck video also has a new plan: the highway instead of the parking lot.
+
+Two videos made and a lot built, but YouTube and studying both got zero.
+
+If I repeated today for 300 days, I would not reach my goal.
+
+See you on day 44
+
+1000 followers ❌
+monetization ❌

@@ -1,0 +1,26 @@
+7. Mini setup guide
+
+Find it: go to GitHub and search for tigerless-labs/autoharness, or search the web for tigerless-labs autoharness.
+
+1. Make sure the python3 on your PATH is Python 3.11 or newer. With an older one, the hooks won't run. There are no other dependencies.
+
+2. In the Claude Code input box, run:
+/plugin marketplace add tigerless-labs/autoharness
+
+3. Then run:
+/plugin install autoharness@autoharness
+
+4. Load it:
+/reload-plugins
+Restarting Claude Code works too.
+
+5. Work as usual. No config needed.
+
+6. After a session worth keeping, run:
+/learn
+
+7. Open .claude/skills/ and read what it wrote. Edit or remove anything you don't agree with.
+
+If you uninstall it, the learned skills stay on disk, so delete the ones you don't want.
+
+What do you keep explaining to Claude Code again and again? That's a good first session to run it on.

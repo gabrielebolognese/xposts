@@ -1,0 +1,7 @@
+6. Don't go by the GitHub release label. It says v0.2.5, but that is older code. The current plugin version is 0.6.0.
+
+Auto-update is off by default for third-party marketplaces. Turn it on once in the plugin menu.
+
+The README lists macOS and Linux only. Windows support is still an open pull request.
+
+On Windows, or want something simpler? Claude Code's built-in auto memory is on by default in local sessions. It saves notes, not skills.

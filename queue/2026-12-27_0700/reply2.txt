@@ -1,0 +1,7 @@
+2. How it works:
+
+By default, after 50 tool calls, it starts a background session on Haiku that looks for lessons in your recent work.
+
+Before creating a skill, it compares the lesson with the skills you already have, your project instructions and Claude's auto memory. If one of its own skills covers the same scenario, it folds them together instead of adding a near-duplicate.
+
+The results land in .claude/skills/ as normal skill files you can read and edit.

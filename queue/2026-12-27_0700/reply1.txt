@@ -1,0 +1,5 @@
+1. You correct Claude Code, it gets the job right, and a few sessions later you explain the same thing again.
+
+autoharness is a Claude Code plugin that turns those lessons into skills for you. It has about 7.9k GitHub stars and an MIT license.
+
+It only manages skills it wrote itself. The ones you wrote or installed are left alone.

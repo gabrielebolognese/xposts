@@ -1,7 +1,5 @@
-2. How it works:
+2. Now you need something to read those logs.
 
-By default, after 50 tool calls, it starts a background session on Haiku that looks for lessons in your recent work.
+The built-in /usage can break usage down over the last 24 hours or 7 days on paid plans. goccc works from whatever logs are still on your machine and reports cost by model, day, project and branch.
 
-Before creating a skill, it compares the lesson with the skills you already have, your project instructions and Claude's auto memory. If one of its own skills covers the same scenario, it folds them together instead of adding a near-duplicate.
-
-The results land in .claude/skills/ as normal skill files you can read and edit.
+It's a single binary with zero dependencies, for macOS, Linux and Windows. MIT license, so commercial use is allowed. It's still a small project, with 35 stars on GitHub.

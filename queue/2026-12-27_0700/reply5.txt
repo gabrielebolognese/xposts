@@ -1,9 +1,7 @@
-5. Know this before you install:
+5. Using several Claude accounts through CLAUDE_CONFIG_DIR? Your costs are split across separate folders.
 
-The background sessions start with --dangerously-skip-permissions. A hook limits them to reading and staging proposals.
+v0.4.0 can add them up into one total. List every directory in ~/.goccc.json:
 
-The docs describe no approval step, so skills just appear in your project.
+"base_dirs": ["~/.claude", "~/.claude-2"]
 
-Secret redaction has a reported gap: values with punctuation can slip through. A December 24 commit improved redaction of credentials in URLs, but the fix for this gap is still an open pull request.
-
-So read the learned skills before you commit them to a shared repo.
+Change the paths to match your own folders.

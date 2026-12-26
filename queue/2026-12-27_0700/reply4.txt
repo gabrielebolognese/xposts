@@ -1,9 +1,7 @@
-4. The plugin is free, also for commercial use. The background work is not free of usage.
+4. It also runs as a live status line inside Claude Code.
 
-It runs through claude -p, which draws from your subscription limits when you're signed in with a Claude plan. The project doesn't publish how much it uses.
+The README example shows $1.23 session, $5.67 today, 45% context and the model, Opus 5.6. On a subscription you also get your 5-hour limit.
 
-To control it, set this environment variable:
+Values turn yellow, then red, as you get close to a limit, so you notice before you hit it.
 
-AUTOHARNESS_REFLECT_EVERY_N
-
-The default is 50 tool calls. A higher number means fewer background runs, but slower learning.
+There are 19 segments to choose from. The powerline themes need a Nerd Font and a truecolor terminal.

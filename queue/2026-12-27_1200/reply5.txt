@@ -1,0 +1,9 @@
+5. Know this before you install:
+
+The background sessions start with --dangerously-skip-permissions. A hook limits them to reading and staging proposals.
+
+The docs describe no approval step, so skills just appear in your project.
+
+Secret redaction has a reported gap: values with punctuation can slip through. A December 24 commit improved redaction of credentials in URLs, but the fix for this gap is still an open pull request.
+
+So read the learned skills before you commit them to a shared repo.

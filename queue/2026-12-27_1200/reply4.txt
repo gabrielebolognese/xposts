@@ -1,0 +1,9 @@
+4. The plugin is free, also for commercial use. The background work is not free of usage.
+
+It runs through claude -p, which draws from your subscription limits when you're signed in with a Claude plan. The project doesn't publish how much it uses.
+
+To control it, set this environment variable:
+
+AUTOHARNESS_REFLECT_EVERY_N
+
+The default is 50 tool calls. A higher number means fewer background runs, but slower learning.

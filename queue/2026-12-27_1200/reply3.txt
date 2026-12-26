@@ -1,0 +1,7 @@
+3. Say you just walked Claude through your release process and fixed a few mistakes on the way.
+
+Type /learn. It distills the session you're in now, so you don't wait for the 50 tool calls.
+
+After that, a skill has to earn its place. The ones that get used in later work stay. Unused ones are archived, not deleted, and moving the folder back restores them.
+
+Each skill also has a ledger that logs why it was created or changed.

@@ -1,26 +1,20 @@
-7. Mini setup guide
+7. Setup, start to finish:
 
-Find it: go to GitHub and search for tigerless-labs/autoharness, or search the web for tigerless-labs autoharness.
+Go to GitHub and search for backstabslash/goccc, or search the web for goccc Claude Code.
 
-1. Make sure the python3 on your PATH is Python 3.11 or newer. With an older one, the hooks won't run. There are no other dependencies.
+1. Keep your logs for a year. In ~/.claude/settings.json, add:
+"cleanupPeriodDays": 365
 
-2. In the Claude Code input box, run:
-/plugin marketplace add tigerless-labs/autoharness
+2. Install it on macOS or Linux with Homebrew:
+brew install backstabslash/tap/goccc
+On Windows, download the binary from the repo's releases page.
 
-3. Then run:
-/plugin install autoharness@autoharness
+3. Check that it works with your last 7 days:
+goccc -days 7 -all
 
-4. Load it:
-/reload-plugins
-Restarting Claude Code works too.
+4. Turn on the status line. In the same settings file, add the statusLine entry from the README. Its command is:
+"command": "goccc -statusline"
 
-5. Work as usual. No config needed.
+5. Want to customize it? Run goccc with the -guide flag, new in v0.4.0, to print the status line guide.
 
-6. After a session worth keeping, run:
-/learn
-
-7. Open .claude/skills/ and read what it wrote. Edit or remove anything you don't agree with.
-
-If you uninstall it, the learned skills stay on disk, so delete the ones you don't want.
-
-What do you keep explaining to Claude Code again and again? That's a good first session to run it on.
+Step 1 is worth doing even if you never install the tool.

@@ -1,5 +1,7 @@
-1. You correct Claude Code, it gets the job right, and a few sessions later you explain the same thing again.
+1. Fix the history first, because no tool can count logs that are gone.
 
-autoharness is a Claude Code plugin that turns those lessons into skills for you. It has about 7.9k GitHub stars and an MIT license.
+Claude Code stores usage in local logs and deletes them after 30 days by default. To keep a year, open ~/.claude/settings.json and add:
 
-It only manages skills it wrote itself. The ones you wrote or installed are left alone.
+"cleanupPeriodDays": 365
+
+Do it today. It protects the logs you still have, but it won't bring back the ones already deleted.

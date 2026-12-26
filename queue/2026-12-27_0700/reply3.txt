@@ -1,7 +1,12 @@
-3. Say you just walked Claude through your release process and fixed a few mistakes on the way.
+3. Say you want to know where last week's usage went.
 
-Type /learn. It distills the session you're in now, so you don't wait for the 50 tool calls.
+The last 7 days, by day and project:
+goccc -days 7 -all
 
-After that, a skill has to earn its place. The ones that get used in later work stay. Unused ones are archived, not deleted, and moving the folder back restores them.
+One project, split by branch (swap webapp for your project):
+goccc -project webapp
 
-Each skill also has a ledger that logs why it was created or changed.
+How often each tool, agent and skill ran, how often tools failed, and which skills you never use:
+goccc -tools
+
+That last one shows counts, not cost per skill. It's still a quick way to find skills you can remove.

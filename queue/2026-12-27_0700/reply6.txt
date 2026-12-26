@@ -1,7 +1,7 @@
-6. Don't go by the GitHub release label. It says v0.2.5, but that is older code. The current plugin version is 0.6.0.
+6. Know what the numbers mean before you trust them.
 
-Auto-update is off by default for third-party marketplaces. Turn it on once in the plugin menu.
+They're estimates from list prices. For Opus 5.6 it uses $4 input and $20 output per million tokens, which matches Anthropic's pricing page. On a Pro or Max plan, that total is not your bill.
 
-The README lists macOS and Linux only. Windows support is still an open pull request.
+It's also not fully offline. It refreshes its price table in the background, at most once per 15 minutes.
 
-On Windows, or want something simpler? Claude Code's built-in auto memory is on by default in local sessions. It saves notes, not skills.
+Only want a status line? Look at ccstatusline. Want usage reports for other coding agents too? Look at ccusage.

@@ -1,0 +1,18 @@
+claude users who write their own posts
+LET CLAUDE TRY TO SCROLL PAST YOUR DRAFT.
+
+You're the worst person to judge your own post. You already know what it's about, so the first line always makes sense to you.
+
+The people who decide how far it goes don't have that advantage. They have never seen your name, and they give you a few seconds at most.
+
+A TikTok account with 1,709 followers reached 1,361,329 views this spring. Its own followers can't explain a number like that. Strangers had to stop for it.
+
+So before publishing, I'd make Claude play that stranger and answer three short questions about the draft. If it gets the FIRST one wrong, I wouldn't touch the rest of the post yet.
+
+Skip this and you may never know why a post died. You'll blame the topic, the hour or your follower count, then make the same mistake tomorrow.
+
+I'd be just as strict with opening lines. Out of every 20 that Claude writes, 17 go in the bin, and there's one simple way to choose the ones that stay.
+
+I also wrote down where this can still fail, because a good draft guarantees nothing.
+
+The three questions and the prompts to copy are in the article right under this.

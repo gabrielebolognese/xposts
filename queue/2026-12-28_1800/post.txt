@@ -1,0 +1,16 @@
+claude code users
+MY OWN SYSTEM KILLED 111 FINISHED THREADS
+
+They were already written, in my voice, ready to go. Then the pipeline on my PC looked at them and refused to post.
+
+I run it every day. So far 159 posts have gone out on X from that one machine, and 41 of them were threads. What it throws away is a much bigger number.
+
+If you write by hand, you know the other side of this. You spend 45 minutes on a thread, and by the end you publish it because you wrote it, not because it's good.
+
+Posting a 6-post thread this way costs me 9 cents. But add one small thing to it and the same thread costs 3 times as much. You want to know what it is before you put this on a schedule.
+
+There's also a failure I'd block before anything else: a Claude run can die, still say "success", and your script can treat the error message as a draft. On your account, with your name on it.
+
+I wrote down the whole setup from zero: the folder, the exact prompts, the commands, the real costs, and the score a thread needs to survive.
+
+The full build is in the article right below.

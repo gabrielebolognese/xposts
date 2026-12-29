@@ -1,0 +1,7 @@
+1. Checking whether user B can open user A's data is tedious. You juggle sessions, copy cookies and replay requests by hand.
+
+Twinjar hands that job to your agent. It's a browser extension plus a local MCP server, and it works with Claude Code, Codex, Cursor and others.
+
+You sign in as each user yourself. The agent can then send the same request as every account, and signed out, and compare what comes back.
+
+It's open source under Apache 2.0, so commercial use is allowed. It had 39 stars when I checked.

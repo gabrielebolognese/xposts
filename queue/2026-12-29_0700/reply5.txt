@@ -1,0 +1,7 @@
+5. On cost: Twinjar is free, but your agent's own usage still counts.
+
+BugBunny, the company behind it, also sells a separate security platform. Pay as you go there has a $100 monthly platform fee plus usage. You don't need it for this setup.
+
+Twinjar doesn't click around in your browser. If you want the agent to do that too, the README suggests adding Playwright MCP or Chrome DevTools MCP.
+
+Already working in Burp Suite? Look at Autorize, an open-source extension that tests for the same kind of bug.

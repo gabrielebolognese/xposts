@@ -1,0 +1,8 @@
+4. Know the limits first:
+
+- It's very new. The repo was created on 2026-12-27.
+- Page contents, personal data included, go to the AI model your agent uses. Use test accounts.
+- It's tested on macOS and Linux with Chrome. Windows isn't listed as tested.
+- Google sign-ins may not work, and WebSocket messages aren't recorded.
+- Some models refuse to send one user's request as another, even on your own site.
+- npm still served 0.2.0 when I checked, so the better search in 0.3.0 may not reach you through npx yet.

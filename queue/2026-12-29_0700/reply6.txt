@@ -1,0 +1,15 @@
+6. Go to GitHub and search for: Sequester-AG/twinjar
+Or search the web for: Twinjar BugBunny MCP
+
+1. Check you have Node 22 or newer, and Chrome, Edge or Brave 125 or newer.
+2. Add it to Claude Code:
+claude mcp add twinjar -- npx -y twinjar mcp
+3. Get the extension:
+npx twinjar extension
+4. Open your browser's extensions page, turn on Developer mode, click Load unpacked and pick the twinjar-extension folder in your home folder.
+5. In the extension's details, turn on Allow in Incognito. Your second account needs it.
+6. Ask Claude Code to connect Twinjar to your browser, then enter its code in the extension popup.
+7. Sign in as user A in a normal window and user B in an incognito window. Share your site in the popup.
+8. Open a private page as user A, then ask Claude Code to compare that request across all accounts.
+
+Only test sites you own or are allowed to test.

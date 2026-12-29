@@ -1,0 +1,8 @@
+3. What the agent can and can't touch:
+
+- Cookies and tokens show up as [hidden]. Twinjar adds the right ones to each request, CSRF tokens included.
+- It only reaches sites you share.
+- By default it can only send GET, HEAD and OPTIONS requests.
+- Recorded traffic is never written to disk, and there's no telemetry, according to the README.
+
+Single sign-on, passkeys and two-factor work, because you do the sign-in. Version 0.2.0 also added guests, so you can test as a visitor with their own cookies.

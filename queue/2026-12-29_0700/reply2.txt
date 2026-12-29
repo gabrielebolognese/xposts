@@ -1,0 +1,9 @@
+2. Say your app has an invoices page. Sign in as user A in a normal window and user B in an incognito window, then open an invoice as A.
+
+Now ask your agent:
+"Send that invoice request as every account and signed out. Who gets the invoice back?"
+
+If B gets A's invoice, you have an access bug. You didn't write a login script to find it.
+
+No site at hand? The repo, now at version 0.3.0, includes a small notes app with a bug to find. Start it from the repo with:
+npm run demo

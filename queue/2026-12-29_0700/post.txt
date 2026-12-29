@@ -1,0 +1,3 @@
+Your app may be showing user A's invoice to user B. A free tool lets Claude Code check.
+
+Setup, a prompt to try, and the limits to know first.

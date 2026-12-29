@@ -1,0 +1,32 @@
+Today Claude was far more FOCUSED than I was, and the work moved forward because of it.
+
+This is day 47 of building in public.
+
+On X today: 200 replies written and 1,700 views.
+
+I made a FlashFX video and I studied. No calisthenics video, and no progress on a YouTube video.
+
+The main piece of building was my voice assistant, and its next big batch is now live:
+
+- 13 new routines, from cooking to daily briefings
+- a memory update merged in
+- a full code check, start to finish, all clean
+
+My video recorder had a bug that quietly dropped pieces of some videos. Now it tries again when a piece fails to start, and two videos got re-recorded.
+
+A few smaller things also got done:
+
+- the photo tool checks the photo type before fixing colours
+- a walking fix and new poses for my animated characters
+- an automatic report on finished jobs, tested offline only
+
+I was not at my sharpest, so a lot of the credit goes to the automations. The reply helper ran on its own and wrote dozens of drafts, still waiting for my review.
+
+On a day like this, I am really glad the boring parts run without me.
+
+If I repeated today for 300 days, I would not reach my goal.
+
+See you on day 48
+
+1000 followers ❌
+monetization ❌

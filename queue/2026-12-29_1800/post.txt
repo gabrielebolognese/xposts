@@ -1,0 +1,18 @@
+creators building with claude
+MY AI JUDGE GIVES MY X THREADS 74 OUT OF 100
+
+And that's the average for the ones that PASSED.
+
+I set the bar myself, and my typical survivor still lands under the line where a draft gets sent back for repairs. What happens to it in that gap decides if you ever see it on X.
+
+Would your posts do better? There's a small test you can run with 10 of your old ones. It also tells you if your judge deserves any trust at all.
+
+If you try to build this from an older tutorial, you'll probably get stuck before your first post goes out. X changed something for new apps, and most guides still teach the old way.
+
+Then there's a flag that Claude's own docs recommend for scripted calls. Use it here and it quietly switches off a piece the whole system depends on.
+
+And picture your internet dropping after post 3 of 6. What does your script do when it starts again? A naive one has a bad answer, and your followers get to see it.
+
+I run a pipeline like this every day on one PC, so I wrote the clean version from an empty folder to a daily schedule, prompts included.
+
+Start with the article just below, before you automate anything.

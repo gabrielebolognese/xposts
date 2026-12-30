@@ -1,0 +1,18 @@
+people automating their x account
+ONE SHORTCUT CAN GET YOU SUSPENDED FOR GOOD
+
+It's written in X's own developer guidelines, and it's an easy one to pick if you just ask an AI to "post this for me".
+
+Replies have a trap too. X changed what apps can do with them in February, so if they're part of your plan, check that before you build anything.
+
+I let a pipeline work on my account every day, so I care a lot about where the limits are. It has analyzed 766 tools so far. Only 59 are marked ready.
+
+The setup I'd give a friend starts with one thing Claude is NEVER allowed to do. It sounds like it defeats the whole purpose. It's actually the reason you can walk away from the PC.
+
+Then there's a single line in the writer's prompt that matters more than all the others. Leave it out and you get threads that look finished and say almost nothing.
+
+There's also a way to stop everything in a second, without touching the code. You'll want that ready before the first morning it runs alone, not after.
+
+How long should you watch it before you trust it? I put a number on that too.
+
+Read the article below before you hand any AI the keys to your account.

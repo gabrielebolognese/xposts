@@ -1,0 +1,7 @@
+4. The catches, as of version 1.0.1:
+
+No sandbox. Nori stops a tool call only when the agent asks for permission.
+
+Sessions started with plain nori end when you quit. For background work use nori host, come back with nori attach, and leave with /detach. If the host restarts, those sessions are lost.
+
+It's new. 1.0.0 came out on December 22, 2026, and there is an open bug report about on-screen text disappearing on Linux.

@@ -1,0 +1,5 @@
+1. The tool is Nori CLI (201 stars on GitHub). It puts Claude Code, Codex and other coding agents in the same terminal interface.
+
+The command is /delegate. It gives another agent a task and shows its progress.
+
+Example: Claude Code just finished a feature and you want Codex to write the tests. Type /delegate, hand the tests to Codex, and follow along from the same terminal. No second window, no pasted prompt.

@@ -1,0 +1,21 @@
+5. Mini setup guide
+
+Find it: go to GitHub and search for tilework-tech/nori-cli, or search the web for Nori CLI.
+
+1. Check your system. You need macOS or Linux, with Node 16 or later, or Bun. Windows is not listed.
+
+2. Sign in to Claude Code and Codex as usual. Nori reuses those logins.
+
+3. Install it:
+npm i -g @noriagentic/cli
+
+4. Go to your project folder and run:
+nori
+
+5. Start a chat with one agent. When part of the work suits another agent better, type /delegate and give it that task.
+
+6. For work that should keep running in the background, use nori host, then nori attach to return.
+
+7. Want no analytics? Don't sign in to Nori itself. Signed in, it sends one event per agent session. Without a Nori sign-in, nothing is sent.
+
+Try it on a small task first, like having Codex review one file Claude Code just changed.

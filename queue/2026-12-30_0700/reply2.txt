@@ -1,0 +1,5 @@
+2. Nori doesn't replace your agents, it runs them. Each one keeps its own tools, models and sign-in.
+
+Besides Claude Code and Codex, it supports Antigravity, Grok Build, OpenCode, Cursor Agent, Hermes Agent, Pi, or any ACP agent.
+
+The CLI is free and open source under Apache-2.0, so commercial use is allowed under the license terms. It reuses each agent's own login, so what you pay for Claude Code or Codex is separate.

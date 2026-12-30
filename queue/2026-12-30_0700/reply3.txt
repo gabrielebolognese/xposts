@@ -1,0 +1,8 @@
+3. Delegating is only one part. The official site, which shows version 1.0.0, also lists these for parallel work:
+
+/new starts another session
+/sessions lists them, and hotkeys switch between them
+/fork branches a chat after any completed turn
+/worktree moves the current chat into a new Git worktree
+
+Want each session in its own worktree from the start? The setting is auto_worktree, and it takes automatic, ask or off.

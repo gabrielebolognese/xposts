@@ -1,0 +1,12 @@
+2. You put hcom in front of the launch command, then prompt normally.
+
+In terminal 1, start Claude Code with hcom in front of claude. In terminal 2, do the same for Codex:
+hcom codex
+
+Then tell Codex:
+review what claude did and send it fixes
+
+Or tell Claude:
+when codex goes idle, send it the next task
+
+Messages land mid-turn, after a tool call. If the other agent is idle, the message wakes it up.

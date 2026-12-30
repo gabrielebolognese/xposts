@@ -1,0 +1,6 @@
+5. Know these before you install:
+
+- auto_approve is on by default, so many hcom commands run without asking you. stop, kill, run and reset still need your approval.
+- Windows 11 with Smart App Control enforcing blocks the unsigned app. The maintainer suggests WSL.
+- Linking several machines is optional and uses a join token with no expiry and no revocation list. Guard it like an SSH key.
+- Grok Build 2.0 is blocked for now. You need 1.x.

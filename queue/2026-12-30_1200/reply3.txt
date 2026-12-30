@@ -1,0 +1,5 @@
+3. It's more than chat. An agent can read another agent's transcript, file edits, commands, live terminal screen and token usage, so you don't have to explain what the other one did.
+
+15 tools get automatic delivery, including OpenCode, Cursor CLI, Copilot CLI and Gemini CLI. Anything else can join with hcom start, but has to pick up its messages manually.
+
+The overhead is a primer of about 700 tokens per agent at launch.

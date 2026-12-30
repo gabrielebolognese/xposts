@@ -1,0 +1,25 @@
+7. Go to GitHub and search for: aannoo/hcom
+Or search the web for: hcom aannoo
+
+Setup, with Claude Code and Codex already installed:
+
+1. Install it on macOS, Linux or Windows:
+uv tool install hcom
+Or with Homebrew:
+brew install aannoo/hcom/hcom
+
+2. Open a terminal in your project and start Claude Code with hcom in front of claude.
+
+3. Open another terminal in the same project and run:
+hcom codex
+
+4. Give Claude a task as usual. When it's done, tell Codex:
+review what claude did and send it fixes
+
+5. Too many wake-ups? On 0.7.32 or later, run:
+hcom config wake request,ack
+
+6. Review the auto_approve setting before you let agents run unattended.
+
+The hooks only activate when you launch with hcom in front, so plain claude and codex work as before. To remove the hooks:
+hcom hooks remove

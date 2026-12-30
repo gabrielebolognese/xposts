@@ -1,0 +1,8 @@
+4. Don't want every message to wake an idle agent? Version 0.7.32, released December 27, lets you control that.
+
+For a single message:
+hcom send --no-wake
+The idle agent stays idle and reads it on its next turn or tool call.
+
+To choose which types of message can wake agents:
+hcom config wake request,ack

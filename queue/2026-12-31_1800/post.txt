@@ -1,0 +1,16 @@
+anyone writing x posts with claude
+STOP ASKING IT TO SOUND "CASUAL BUT SMART"
+
+It feels like a clear instruction. It's also one of the weakest ways to get a thread that sounds like you.
+
+Before any prompt, I'd put one small text file in the folder. Half of it you can probably guess. The other half is only 5 lines, and it's the opposite of what you'd expect to feed a writer.
+
+Even with a good file, something goes wrong later. The posts slowly start to sound like each other. There's a fix, and it has nothing to do with a better model.
+
+Why bother? One thread a day by hand can eat more than 5 hours a week. I let a pipeline on my PC do that work, and 41 threads have gone out on X from it so far.
+
+The boring parts can still get you. Say you schedule everything for 8:00 and your PC is asleep at 8:00. Do you know what Windows does next? Find out before you count on it.
+
+And in October X announced a credit that could pay for your daily threads for a good while. It comes with a condition and an expiry date, so check if you can get it before you spend anything.
+
+I put the voice file, the prompts and every command in one place. Open the article below and start with an empty folder.

@@ -1,0 +1,5 @@
+2. You get a notification at 75%, 90% and 95%, plus any threshold you add yourself.
+
+The pace reading is just as useful. It tells you in time, for example "1h 20m ahead of pace". If you see that before a big refactor, you're using quota too fast to last until the reset. Do the smaller tasks first.
+
+Not sure which limit to watch? The Limiting Quota metric shows whichever one will stop you first.

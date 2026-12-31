@@ -1,0 +1,15 @@
+6. Mini setup guide
+
+To find it, go to GitHub and search for: hamed-elfayome/Claude-Usage-Tracker
+Or search the web for: Claude Usage Tracker hamed-elfayome
+
+1. Check your Mac. You need macOS 13 or later, on Apple silicon or Intel.
+2. Sign in to Claude Code as usual. The app reads your CLI login, it doesn't copy it.
+3. Open Terminal and run:
+brew install --cask hamed-elfayome/claude-usage/claude-usage-tracker
+4. Open the app and check your usage and reset time in the menu bar.
+5. Use the 75%, 90% and 95% notifications, and add your own threshold if you want an earlier warning.
+6. Pick the Limiting Quota metric to see the limit that will stop you first.
+7. Add a profile for each extra account or service you use.
+
+The app is signed and notarized, and it updates itself. You'll find that under Settings > Updates.

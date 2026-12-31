@@ -1,0 +1,7 @@
+3. If you have more than one Claude account, make a profile for each. Profiles are unlimited.
+
+Switching the Claude profile also switches your Claude Code login. The app can also move to the next Claude profile with room when the active one reaches its session limit.
+
+Codex is different: switching profiles only changes whose usage you see, not your login.
+
+One open issue: two accounts showing the same usage. The maintainer says v3.5.0 fixes a likely cause.

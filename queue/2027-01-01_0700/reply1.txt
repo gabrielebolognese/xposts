@@ -1,0 +1,5 @@
+1. The app is Claude Usage Tracker. It sits in your Mac menu bar and shows how much of your limit you have used and when it resets.
+
+Checking costs you nothing: the app never sends a prompt, so reading your usage doesn't spend quota.
+
+It's free and open source under the MIT license, with no account and no subscription. The repo has 3,932 GitHub stars.

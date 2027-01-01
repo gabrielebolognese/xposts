@@ -1,0 +1,5 @@
+4. It isn't only for Claude. It already tracked Codex, and v3.5.0 (December 20) added Gemini, SuperGrok, Google Antigravity and Meta Muse Code.
+
+Each service keeps its own active profile, so switching Claude accounts leaves Codex alone.
+
+If Gemini shows no usage, your account type may be why. Gemini CLI usage may not be available for personal, AI Pro and Ultra accounts. Add an Antigravity profile instead, it reports Gemini quota too.

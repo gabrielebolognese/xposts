@@ -1,0 +1,6 @@
+5. Know this before you install:
+
+- Free Claude plan: there are no numbers to show, because Claude reports no usage limits there.
+- Desktop widgets need macOS 14. A user reported on December 28 that updating to v3.5.0 broke the Notification Center one. The issue is still open.
+- Usage data stays on your Mac, but the app sends one anonymous heartbeat a day with its version.
+- The optional Claude Code statusline keeps your session key in a local script only you can read. Skip it if you don't want that.

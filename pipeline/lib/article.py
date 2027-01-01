@@ -39,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ai  # noqa: E402
 import bip  # noqa: E402
 import core  # noqa: E402
+import outbox  # noqa: E402
 import stages  # noqa: E402
 
 DIR = core.DATA / "article"
@@ -358,6 +359,7 @@ def make(d: date) -> None:
         core.say("ARTICLE", "X article: designing the cover")
         page = build_page(d, art, pillar, cover(art, pillar, work))
         save(d, status="ready", page=str(page), title=art["title"].strip(), topic=art["topic"], pillar=pillar["key"])
+        report(str(d), art, page)
         core.say("ARTICLE", f"X article ready: \"{art['title'].strip()}\" ({page})")
     except Exception as exc:  # noqa: BLE001  every failure is logged; the next minute's run decides on a retry
         msg = core.undash(str(exc))[:300]
@@ -399,8 +401,16 @@ def make_viral(key: str, d: date, source: dict) -> dict | None:
     core.say("ARTICLE", "X article: designing the cover")
     page = build_page(d, art, pillar, cover(art, pillar, work), key)
     st = save(key, status="ready", page=str(page), title=art["title"].strip(), topic=art["topic"])
+    report(key, art, page)
     open_page(key, st)
     return load(key)
+
+
+def report(key: str, art: dict, page: Path) -> None:
+    """The finished article for Jarvis's X queue (jarvis-outbox.jsonl): the page to post it from and its cover."""
+    outbox.report(f"article-{key}", art["title"].strip(), [page, page.parent / "cover.png"],
+                  description="X Article. Open the page and press Post: it downloads the cover and copies the article. "
+                              "Then on X: Articles, Write, add the cover, paste the title and the article.")
 
 
 def open_page(d: date, st: dict) -> None:

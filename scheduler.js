@@ -114,7 +114,18 @@ export function check(md, images, textOnly = false) {
 let unpushed = 0; // posts scheduled since the last successful push
 let shown = {}; // random text times from the last preview, reused so the scheduled times match the preview
 
+// 2027-01-01: the X API credits are finished (x_api.posting false), so nothing in queue/ would ever be posted
+const OFF = 'posting through the X API is switched off (x_api.posting in pipeline/config.json), so nothing was scheduled';
+function postingOff() {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, 'pipeline', 'config.json'), 'utf8')).x_api?.posting === false;
+  } catch {
+    return false;
+  }
+}
+
 function schedule(md, images, textOnly) {
+  if (postingOff()) return { errors: [OFF] };
   const files = images.map((img) => ({ name: img.name, data: Buffer.from(img.data, 'base64') }));
   const { posts, errors } = check(md, files.map((f) => ({ name: f.name, size: f.data.length })), textOnly);
   if (errors.length) return { errors };
@@ -147,6 +158,7 @@ function fromFolder(folder, textOnly) {
     console.error(`error: ${msg}`);
     process.exitCode = 1;
   };
+  if (postingOff()) return fail(`${OFF} and no file was moved`);
   const names = fs.readdirSync(folder, { withFileTypes: true }).filter((e) => e.isFile()).map((e) => e.name);
   const docs = names.filter((n) => /\.(md|txt)$/i.test(n));
   if (docs.length !== 1) return fail(`put exactly one .md or .txt posts file in ${folder} (found ${docs.length})`);

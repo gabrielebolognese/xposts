@@ -76,3 +76,11 @@ test('threadParts matches what the runner queues, and post-now decodes it back',
   assert.throws(() => decode(Buffer.from('[]').toString('base64')));
   assert.throws(() => decode(Buffer.from('["ok", ""]').toString('base64')));
 });
+
+test('post now refuses while posting through the X API is switched off (x_api.posting false)', () => {
+  const { r, run } = root();
+  run('2026-11-14_0800_b', { stage: 'ready' }, { 'draft.json': draft });
+  fs.writeFileSync(path.join(r, 'pipeline', 'config.json'), JSON.stringify({ x_api: { posting: false } }));
+  assert.throws(() => requestPost('2026-11-14_0800_b', r), /switched off/);
+  assert.ok(!fs.existsSync(path.join(r, 'pipeline', 'data', 'post-now')));
+});

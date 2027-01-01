@@ -1,3 +1,0 @@
-You're the copy-paste courier between Claude Code and Codex. A free tool lets them talk.
-
-Setup, real prompts and the risks to know first:

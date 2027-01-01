@@ -112,6 +112,9 @@ function postedNow(root = ROOT) {
 }
 
 export function requestPost(run, root = ROOT) {
+  if (readJson(path.join(root, 'pipeline', 'config.json'), {}).x_api?.posting === false) {
+    throw new Error('Posting through the X API is switched off (no credits since 2027-01-01): nothing can be posted from here.');
+  }
   const t = threads(root, 100000).find((x) => x.run === run);
   if (!t?.parts) throw new Error('This run has no finished thread yet.');
   if (['posted', 'posted-now', 'posting'].includes(t.status)) throw new Error('This thread was already posted or is being posted.');

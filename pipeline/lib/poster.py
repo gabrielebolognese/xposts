@@ -149,6 +149,8 @@ def commit(paths: list[str]) -> None:
 
 
 def main() -> None:
+    if core.cfg("x_api.posting", True) is False:  # 2027-01-01: no API credits; posts are made by hand from a page
+        return
     stamp = core.load_json(STAMP, {})
     with core.queue_lock():
         if core.cfg("push", True) and time.time() - stamp.get("pulled", 0) >= core.cfg("poster.pull_minutes", 5) * 60:

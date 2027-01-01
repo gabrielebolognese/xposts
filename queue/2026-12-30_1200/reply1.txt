@@ -1,5 +1,0 @@
-1. The tool is hcom: aannoo/hcom on GitHub, 758 stars, MIT license.
-
-It connects coding agents running in separate terminals. They can message each other, watch each other's activity and launch more agents.
-
-hcom itself is free. Claude Code and Codex still run on their own plans, and the messages they exchange count against those quotas.

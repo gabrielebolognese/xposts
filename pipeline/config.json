@@ -2,6 +2,14 @@
  "repo": "gabrielebolognese/xposts",
  "x_handle": "bologabriele",
  "push": true,
+ "x_api": {
+  "posting": false,
+  "why": "2027-01-01: the X API credits are finished; every post is made by hand from a page"
+ },
+ "threads": {
+  "enabled": false,
+  "why": "2027-01-01: the owner dropped the thread posts"
+ },
  "slots": {
   "times": [
    "07:00",
@@ -216,6 +224,7 @@
   "lock_port": 47631
  },
  "teaser": {
+  "enabled": false,
   "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
   "start": "16:00",
   "time": "18:00",

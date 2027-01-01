@@ -97,9 +97,12 @@
   async function refresh() {
     let st;
     try { st = await (await fetch('/status')).json(); } catch { $('status').textContent = 'The runner is not answering.'; return; }
-    const busy = ['working', 'queued', 'posted'].includes(st.status);
+    const busy = ['working', 'queued', 'posted', 'ready'].includes(st.status);
     for (const el of $('form').elements) el.disabled = busy;
-    if (st.status === 'posted') {
+    if (st.status === 'ready') {  // since 2027-01-01 the owner posts it by hand from its page (no X API)
+      $('status').innerHTML = 'Ready: the post page is open in your browser. Press Post there and post it on X. '
+        + '<a href="/page" target="_blank">Open the post page again</a>';
+    } else if (st.status === 'posted') {
       $('status').innerHTML = st.url ? `Posted: <a href="${st.url}" target="_blank">${st.url}</a>` : 'Posted.';
     } else if (st.status === 'error') {
       $('status').textContent = `Not posted: ${st.error}. Press Submit to try again.`;

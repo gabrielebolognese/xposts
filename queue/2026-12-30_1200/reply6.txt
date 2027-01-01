@@ -1,5 +1,0 @@
-6. Only use Claude Code? You may not need hcom.
-
-Claude Code can already message your other Claude Code sessions. On macOS and Linux it needs v2.1.224 or later, and it's on by default when your session meets the requirements.
-
-hcom makes sense when you mix vendors, like Claude writing the code and Codex reviewing it.

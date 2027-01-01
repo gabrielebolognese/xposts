@@ -178,6 +178,13 @@ export async function xClient() {
     };
     return { v2: { tweet, uploadMedia: async () => 'fakemedia' }, v1: { uploadMedia: async () => 'fakemedia' } };
   }
+  // 2027-01-01: the X API credits are finished. With x_api.posting false in pipeline/config.json nothing is ever sent
+  // to X from here (post.js, post-now.js): every post is made by hand from a page.
+  let conf = {};
+  try {
+    conf = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'pipeline', 'config.json'), 'utf8'));
+  } catch {}
+  if (conf.x_api?.posting === false) throw new Error('posting through the X API is switched off (x_api.posting in pipeline/config.json): nothing was posted');
   try {
     process.loadEnvFile(path.join(import.meta.dirname, '.env'));
   } catch {}

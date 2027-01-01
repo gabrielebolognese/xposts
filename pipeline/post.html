@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post on X</title>
+<style>
+  :root { --bg: #111; --card: #1a1a1a; --line: #2a2a2a; --text: #e8e8e8; --dim: #9a9a9a; --blue: #1d9bf0; --green: #00ba7c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 150px; }
+  .meta { color: var(--dim); font-size: 14px; letter-spacing: .02em; margin-bottom: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  #text { white-space: pre-wrap; word-wrap: break-word; font-size: 16px; }
+  #images img { display: block; width: 100%; margin-top: 14px; border-radius: 12px; border: 1px solid var(--line); }
+  .small { background: none; border: 1px solid var(--line); color: var(--dim); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 13px; }
+  .small:hover { color: var(--text); border-color: var(--dim); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(17,17,17,.94); border-top: 1px solid var(--line); padding: 14px 16px; }
+  .bar div { max-width: 640px; margin: 0 auto; display: flex; gap: 14px; align-items: center; }
+  #post { background: var(--blue); color: #fff; border: 0; border-radius: 999px; padding: 14px 30px; font-size: 17px; font-weight: 700; cursor: pointer; flex: none; }
+  #post.done { background: var(--green); }
+  #status { color: var(--dim); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta" id="meta"></div>
+  <div class="card"><div id="text"></div><div id="images"></div></div>
+  <div class="row"><button class="small" id="copy">Copy text</button><button class="small" id="download">Download image</button></div>
+</main>
+<div class="bar"><div><button id="post">Post</button><span id="status">Copies the text, downloads the image and opens X.</span></div></div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const $ = (id) => document.getElementById(id);
+  document.title = `${D.kind}: post on X`;
+  $('meta').textContent = `${D.kind} · ${D.day} · ${D.chars.toLocaleString('en-US')} characters`;
+  $('text').textContent = D.text;
+  $('images').innerHTML = D.images.map((i) => `<img src="${i.src}" alt="">`).join('');
+  if (!D.images.length) $('download').remove();
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {
+      const box = document.createElement('textarea');
+      box.value = text;
+      box.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.append(box);
+      box.select();
+      const ok = document.execCommand('copy');
+      box.remove();
+      return ok;
+    }
+  }
+  function download() {
+    for (const i of D.images) {
+      const a = document.createElement('a');
+      a.href = i.src;
+      a.download = i.name;
+      document.body.append(a);
+      a.click();
+      a.remove();
+    }
+  }
+  $('post').onclick = async () => {
+    download();
+    const ok = await copy(D.text);
+    window.open('https://x.com/compose/post', '_blank');
+    $('post').classList.add('done');
+    $('post').textContent = ok ? 'Done' : 'Image downloaded';
+    const imgs = D.images.length ? `${D.images.map((i) => i.name).join(', ')} downloaded, ` : '';
+    $('status').textContent = ok
+      ? `${imgs}text copied. In the X tab: paste the text${D.images.length ? ', add the image' : ''} and post.`
+      : 'Copying failed: select the text above and copy it by hand.';
+  };
+  $('copy').onclick = async () => {
+    const ok = await copy(D.text);
+    $('copy').textContent = ok ? 'Text copied' : 'Copy failed';
+    setTimeout(() => { $('copy').textContent = 'Copy text'; }, 1500);
+  };
+  $('download').onclick = download;
+</script>
+</body>
+</html>

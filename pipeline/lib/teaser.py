@@ -233,6 +233,8 @@ def make(d: date, dry: bool = False) -> None:
 
 
 def main() -> None:
+    if core.cfg("teaser.enabled", True) is False:  # 2027-01-01: off, it was posted through the X API (no credits)
+        return
     t = now()
     d = t.date()
     st = load(d)

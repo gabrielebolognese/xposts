@@ -1,17 +1,14 @@
 #!/usr/bin/env bash
-# The auto post runner: this PC posts everything in queue/ (GitHub only stores the repo) and makes the threads.
-# Start it in Git Bash from the x-autopost folder:
-#   bash pipeline/run.sh          posts what is due every 30 seconds (the X keys come from .env), searches categories
-#                                 for tools, turns the best ones into threads scored for virality, and keeps queue/
-#                                 filled with the highest scored ones (2 a day at 07:00 and 12:00, each part with its
-#                                 image); the build-in-public post at 14:00 (pipeline/lib/bip.py); every Monday an X
-#                                 Article to post by hand (pipeline/lib/article.py); every day at 18:00 a post quoting
-#                                 the latest article (pipeline/lib/teaser.py). The trending and viral posts are
-#                                 switched off in pipeline/config.json (trend.days, viral.runs_per_day).
-#                                 Runs until you press Ctrl+C, then prints what it did. Nothing posts while it is stopped.
-#   bash pipeline/run.sh --once   stops after one thread (ready or sent to review)
-#   bash pipeline/run.sh --posts N  stops once N threads are ready (threads sent to review do not count); it searches
-#                                 more categories than the daily 5 when it needs them to reach N (the first fill)
+# The auto post runner. Since 2027-01-01 nothing is posted through the X API (the credits are finished): every post is
+# a page that opens in the browser, and the owner posts it by hand. Start it in Git Bash from the x-autopost folder:
+#   bash pipeline/run.sh          the build-in-public post at 14:00 (pipeline/lib/bip.py: a form, then the post page) and
+#                                 every Monday an X Article (pipeline/lib/article.py: the article page), both reported to
+#                                 Jarvis (jarvis-outbox.jsonl). Switched off in pipeline/config.json: the posting loop
+#                                 through the X API (x_api.posting), the threads (threads.enabled), the 18:00 post quoting
+#                                 the latest article (teaser.enabled), the trending and viral posts (trend.days,
+#                                 viral.runs_per_day). Runs until you press Ctrl+C.
+#   bash pipeline/run.sh --once   (threads on only) stops after one thread (ready or sent to review)
+#   bash pipeline/run.sh --posts N  (threads on only) stops once N threads are ready
 # A stopped run resumes at the stage it was in. Settings: pipeline/config.json. Categories: pipeline/categories.json.
 set -u
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
@@ -41,14 +38,26 @@ cfg() {
 c = json.load(open(os.environ.get("POSTS_CONFIG", "pipeline/config.json"), encoding="utf-8"))
 print(functools.reduce(lambda d, k: d[k], sys.argv[1].split("."), c))' "$1"
 }
+on() {  # "off" only when the setting is explicitly false
+  $PY -c 'import functools, json, os, sys
+c = json.load(open(os.environ.get("POSTS_CONFIG", "pipeline/config.json"), encoding="utf-8"))
+try:
+    v = functools.reduce(lambda d, k: d[k], sys.argv[1].split("."), c)
+except (KeyError, TypeError):
+    v = True
+print("off" if v is False else "on")' "$1"
+}
 idle=$(( $(cfg runner.idle_minutes) * 60 ))
 pause=$(( $(cfg runner.error_pause_minutes) * 60 ))
 
 $PY pipeline/lib/summary.py start
-[ -f .env ] || [ -n "${POSTS_FAKE_X:-}" ] || paint 93 "WARNING: no .env file in this folder, so nothing can be posted. Create it with the 4 X keys (see README)."
-every=$(cfg poster.interval_seconds)
-( while :; do $PY pipeline/lib/poster.py; sleep "$every"; done ) &   # the posting loop, independent of the steps
-poster=$!
+poster=""
+if [ "$(on x_api.posting)" = on ]; then   # the posting loop through the X API (x_api.posting false: no credits, off)
+  [ -f .env ] || [ -n "${POSTS_FAKE_X:-}" ] || paint 93 "WARNING: no .env file in this folder, so nothing can be posted. Create it with the 4 X keys (see README)."
+  every=$(cfg poster.interval_seconds)
+  ( while :; do $PY pipeline/lib/poster.py; sleep "$every"; done ) &
+  poster=$!
+fi
 bip=""
 if [ -z "${POSTS_NO_BIP:-}" ]; then   # the daily build-in-public post: a form opens at bip.time (14:00)
   ( while :; do $PY pipeline/lib/bip.py; sleep 60; done ) &
@@ -65,7 +74,7 @@ if [ -z "${POSTS_NO_ARTICLE:-}" ]; then   # the X Article on article.days (Monda
   article=$!
 fi
 teaser=""
-if [ -z "${POSTS_NO_TEASER:-}" ]; then   # the daily 18:00 post quoting the latest X Article
+if [ -z "${POSTS_NO_TEASER:-}" ] && [ "$(on teaser.enabled)" = on ]; then   # the 18:00 post quoting the latest X Article
   ( while :; do $PY pipeline/lib/teaser.py; sleep 60; done ) &
   teaser=$!
 fi
@@ -80,8 +89,8 @@ nap() { sleep "$1" & napper=$!; wait "$napper"; }   # wait returns at once when 
 
 stop() {
   trap - INT TERM
-  kill "$poster" $bip $trend $article $teaser $viral $napper 2>/dev/null
-  wait "$poster" $bip $trend $article $teaser $viral 2>/dev/null
+  kill $poster $bip $trend $article $teaser $viral $napper 2>/dev/null
+  wait $poster $bip $trend $article $teaser $viral 2>/dev/null
   echo
   $PY pipeline/lib/summary.py stop
   rm -f "$LOCK"
@@ -90,6 +99,11 @@ stop() {
 trap stop INT TERM
 
 paint "38;5;117" "Auto post runner started. Press Ctrl+C to stop."
+if [ "$(on threads.enabled)" = off ]; then   # 2027-01-01: the owner dropped the thread posts
+  paint "38;5;117" "Threads are off: it makes the build-in-public post (14:00) and the Monday X Article, each as a page to post by hand."
+  if [ "$once" = 1 ] || [ "$max" -gt 0 ]; then echo "--once and --posts make threads, and threads are switched off (threads.enabled)."; stop; fi
+  while :; do nap 3600; done
+fi
 [ "$max" -gt 0 ] && paint "38;5;117" "It stops by itself once $max threads are ready."
 while :; do
   $PY pipeline/lib/step.py

@@ -29,3 +29,7 @@ missed/*/post.png
 missed/*/post.jpg
 missed/*/reply*.png
 missed/*/reply*.jpg
+
+# Posts made by hand (since 2027-01-01, no X API): the pages, and the report to Jarvis; both stay on this PC
+posts/
+jarvis-outbox.jsonl

@@ -1,6 +1,15 @@
 # x-autopost
 
-Posts to X at the times you choose, through the official X API. The runner on this PC does the posting; GitHub only stores the repo (the queue and what was posted). Nothing posts while the runner is stopped or the PC is off.
+## Since 2027-01-01: every post is made by hand
+
+The X API credits are finished, so nothing is posted through the API any more (`x_api.posting` false in `pipeline/config.json`): `post.js`, `post-now.js`, the posting loop, the dashboard's "Post thread now" and the scheduler all refuse, and `bash pipeline/run.sh` no longer starts the posting loop. Only two kinds of post are left, both made by hand from a page that opens in the browser:
+
+- **Build in public** (14:00): the form, then `posts/<date>-bip/post.html` with the text and the Jarvis screenshot. Its **Post** button copies the text, downloads the image and opens X's compose box.
+- **X Article** (Mondays): `articles/<date>/article.html`, as before (its Post button downloads the cover and copies the article).
+
+Each finished page is reported to Jarvis: one line in `jarvis-outbox.jsonl` (queue `x`, with the page, the image and the text to copy), which stays on this PC. The threads are dropped (`threads.enabled` false: the runner makes none), and so is the 18:00 post quoting the latest article (`teaser.enabled` false). The sections below describe the older automatic posting; that code is kept, switched off.
+
+The original setup, for reference: posts to X at the times you choose, through the official X API. The runner on this PC does the posting; GitHub only stores the repo (the queue and what was posted). Nothing posts while the runner is stopped or the PC is off.
 
 ## How it works
 
@@ -64,6 +73,8 @@ While the runner is on, posts go out within about 30 seconds of their time. When
 
 ## Auto threads
 
+Dropped since 2027-01-01 (`threads.enabled` false): the runner makes no threads. The code below is kept, switched off.
+
 A runner discovers tools, skills and workflows for Claude Code and Codex, writes an X thread about the best ones, scores each thread for virality, and keeps `queue/` filled with the highest scored threads: 2 a day, at 07:00 and 12:00 (Italian time), at most 4 days ahead. Every part of every thread, the main post and each reply, carries its own image. Start it in Git Bash from this folder:
 
 ```
@@ -116,7 +127,7 @@ Every day at 14:00 the runner opens a small form in the browser (http://127.0.0.
 1. **Brief.** It asks Jarvis (its API on this PC, so Jarvis must be running) for `/mbrief` over the last 24 hours (since the previous post): what got done across all projects.
 2. **Screenshot.** Jarvis's STATISTICS tab (`pipeline/lib/bip-shot.mjs`).
 3. **Post.** Opus writes the hook and the day (`pipeline/prompts/bip.md`), honestly: the wording follows your rating (a 1 opens with "Today was absolute garbage.", a 2 is blunt, a 5 an ordinary day, a 9 or 10 a great one), it says which boxes were and were not done, and a bad day stays short instead of padding it with the brief. Your notes steer the writing but are never quoted (the code rejects 6 or more words in a row from them). The code puts it together: the hook, "This is day N of building in public.", "On X today: N replies written and N views." (your typed numbers, nothing is read from X), the day, your 300 days answer ("If I repeated today for 300 days, I would (not) reach my goal."), and the closer ("See you on day N+1", 1000 followers, monetization). It checks the format: sentences up to 150 characters, list items up to 60, at most 3 paragraphs.
-4. **Posting.** The post and the screenshot go into `queue/<now>` and the posting loop sends them within 30 seconds. The form shows each step, then the post and its link.
+4. **The post page** (since 2027-01-01, no X API): `posts/<date>-bip/post.html` opens in the browser with the post and the screenshot. Press **Post** (it copies the text, downloads the image and opens X), then paste and post. It is reported to Jarvis (`jarvis-outbox.jsonl`). The form shows each step, then the post and a link to open its page again.
 
 The form stays open until the post is out or midnight; a failed step shows why, and Submit tries again. Day 5 was 2026-11-17, one more each day. Settings: the `bip` block in `pipeline/config.json`.
 
@@ -155,7 +166,7 @@ The pages stay on this PC (`articles/` is not committed). Settings: the `article
 
 ## Daily article post
 
-Every day at 18:00, the Monday of the article included, the runner posts about 1,000 characters quoting the latest X Article, written to make people open it, not a summary (`pipeline/lib/teaser.py`):
+Switched off since 2027-01-01 (`teaser.enabled` false): it was posted through the X API. Every day at 18:00, the Monday of the article included, the runner posts about 1,000 characters quoting the latest X Article, written to make people open it, not a summary (`pipeline/lib/teaser.py`):
 
 1. **Find.** From 16:00 it needs the article's post on your profile (`x_handle`). The first time, a Claude in Chrome session reads your profile (read only, it waits while xAutoReply is using Chrome) and the post id is kept for the next days. On Monday post the article from its page first: until it is on your profile the runner looks again every hour, and after 23:00 that day has no post.
 2. **Write.** Opus writes the post (`pipeline/prompts/teaser_write.md`) and sees the posts already made about the same article, so each day has a new hook and angle. The code checks it: `pipeline/lib/longform-check.mjs` (the two-line hook, paragraphs, no emojis, dashes or markdown), 800 to 1,300 characters, no links or hashtags, a hook not used on an earlier day, and the AI-tells check; up to 2 fixes, else `pipeline/review/teaser-<date>.txt`.

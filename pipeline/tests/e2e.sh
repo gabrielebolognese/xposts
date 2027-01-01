@@ -27,7 +27,11 @@ c["virality"]["max_per_day"] = 20  # the scenarios make many threads in one day
 c["trend"].update(chrome_ports=[], xautoreply="", lock_port=47699, days=["tue", "thu", "sat"])  # no xAutoReply in
 # the test copy; the trending and viral posts are switched off, their tests still run
 c["article"].update(min_words=150, lock_port=47698)  # the fixture article is short
-c["teaser"].update(lock_port=47697)
+c["teaser"].update(lock_port=47697, enabled=True)
+# Switched off for real since 2027-01-01 (no X API credits, threads dropped); the suite still tests that code with a
+# fake X client in its throwaway copy
+c["x_api"]["posting"] = True
+c["threads"]["enabled"] = True
 c["viral"].update(lock_port=47696, runs_per_day=3)
 c["slots"]["times"] = ["07:00"]  # the scenarios count slots one a day
 c["own_posts"]["file"] = "../xar/data/own_posts.jsonl"  # a test inbox next to the work copy, never the real xAutoReply

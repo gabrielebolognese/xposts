@@ -10,14 +10,15 @@ garbage."), the 300-days answer is a fixed line. On submit:
   3. Opus writes the parts from pipeline/prompts/bip.md (a hook about building, what got done); the code adds the
      fixed lines (the day opener, "On X today: ..." with the typed numbers, the closer) and checks the format. A
      "hook" in the day's state file is used as the first line instead of the model's.
-  4. queue/<now> gets post.txt and the screenshot; the posting loop posts it within 30 s
-The form shows each step, then the post and its link. State: pipeline/data/bip/<date>.json.
+  4. the post page (lib/manual.py, since 2027-01-01 when the X API credits ran out): posts/<date>-bip/post.html with the
+     text and the screenshot opens in the browser, and the owner posts it by hand; it is reported to Jarvis
+     (jarvis-outbox.jsonl)
+The form shows each step, then the post and a link to its page. State: pipeline/data/bip/<date>.json.
 """
 from __future__ import annotations
 
 import json
 import re
-import shutil
 import subprocess
 import sys
 import threading
@@ -32,6 +33,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ai  # noqa: E402
 import core  # noqa: E402
+import manual  # noqa: E402
+import outbox  # noqa: E402
 
 DIR = core.DATA / "bip"
 PAGE = core.PIPE / "bip.html"
@@ -275,30 +278,17 @@ def write_post(d: date, brief: str, replies: str, views: str, work: Path, day: d
     return assemble(parts, day_number(d), replies, views, day["goal"])
 
 
-def queue_post(text: str, images: list[Path]) -> str:
-    with core.queue_lock():
-        at = core.now_rome()
-        while (core.ROOT / "queue" / core.slot_name(at)).exists():
-            at += timedelta(minutes=1)
-        q = core.ROOT / "queue" / core.slot_name(at)
-        q.mkdir(parents=True)
-        core.write_text(q / "post.txt", text)
-        for img in images:
-            shutil.copy(img, q / img.name)
-    return q.name
-
-
-def wait_posted(slot: str) -> str:
-    end = time.time() + 1200
-    while time.time() < end:
-        if (core.ROOT / "posted" / slot).exists():
-            log = (core.LOGS / "runner.log").read_text(encoding="utf-8", errors="replace")
-            found = re.findall(rf"posted {slot} -> (\S+)", log)
-            return found[-1] if found else ""
-        if (core.ROOT / "missed" / slot).exists():
-            raise RuntimeError("the post landed in missed/")
-        time.sleep(5)
-    raise RuntimeError(f"not posted after 20 minutes: is the runner running? The post waits in queue/{slot}")
+def ready(d: date, text: str, images: list[Path]) -> Path:
+    """The post to make by hand (no X API since 2027-01-01): its page, opened in the browser and reported to Jarvis."""
+    n = day_number(d)
+    page = manual.build(f"{d}-bip", text, images, f"Build in public, day {n}", f"{d:%A %d %B %Y}")
+    manual.open_page(page)
+    outbox.report(f"bip-{d}", text.splitlines()[0], [page, *(page.parent / i.name for i in images)], caption=text,
+                  description=f"Build in public, day {n}. Open the page and press Post: it copies the text, downloads the "
+                              "screenshot and opens X.")
+    save(d, status="ready", page=str(page), text=text, step="Ready: post it by hand from the page", ready_at=time.time())
+    core.say("POST", f"build in public, day {n}: the post page is open in the browser ({page}). Post it by hand")
+    return page
 
 
 def make(d: date, replies: int, views: int, day: dict) -> None:
@@ -315,10 +305,8 @@ def make(d: date, replies: int, views: int, day: dict) -> None:
         save(d, step="Writing the post", images=[i.name for i in images])
         text = write_post(d, brief, r, v, work, day)
         core.write_text(work / "post.txt", text)
-        slot = queue_post(text, images)
-        save(d, status="queued", slot=slot, text=text, step="Posting (the posting loop sends it within 30 s)")
-        core.say("POST", f"build in public, day {day_number(d)}: queued {slot}")
-        save(d, status="posted", step="Posted", url=wait_posted(slot), posted_at=time.time())
+        save(d, step="Making the post page")
+        ready(d, text, images)
     except Exception as exc:  # the form shows it and can be submitted again
         core.say("ERROR", f"build in public: {core.undash(str(exc))[:200]}")
         save(d, status="error", error=core.undash(str(exc))[:400])
@@ -364,6 +352,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, load(d))
         if self.path == "/prefill":
             return self.send(200, prefill(d))
+        page = Path(load(d).get("page") or "")
+        if self.path == "/page" and page.name == "post.html" and page.exists():  # the post page again, from the form
+            return self.send(200, page.read_bytes(), "text/html; charset=utf-8")
         name = self.path.removeprefix("/image/")
         if re.fullmatch(r"[\w-]+\.png", name) and (DIR / str(d) / name).exists():
             return self.send(200, (DIR / str(d) / name).read_bytes(), "image/png")
@@ -385,7 +376,7 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError as exc:
             return self.send(400, {"error": str(exc)})
         with SAVING:
-            if load(d).get("status") in ("working", "queued", "posted"):
+            if load(d).get("status") in ("working", "queued", "posted", "ready"):
                 return self.send(409, {"error": "already being made"})
         save(d, status="working", step="Starting", error=None)
         threading.Thread(target=make, args=(d, replies, views, day), daemon=True).start()
@@ -396,7 +387,7 @@ def main() -> None:
     now = core.now_rome()
     d = now.date()
     st = load(d)
-    if st.get("status") in ("queued", "posted"):
+    if st.get("status") in ("queued", "posted", "ready"):
         return
     if now < datetime.fromisoformat(f"{d}T{core.cfg('bip.time', '14:00')}").replace(tzinfo=core.ROME):
         return
@@ -411,9 +402,9 @@ def main() -> None:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     core.say("POST", f"build in public, day {day_number(d)}: type today's replies and views at {server.origin}")
     webbrowser.open(server.origin)
-    while core.now_rome().date() == d:  # open until posted (and 10 more minutes to read it) or midnight
+    while core.now_rome().date() == d:  # open until the post page is ready (and 10 more minutes) or midnight
         st = load(d)
-        if st.get("status") == "posted" and time.time() - st.get("posted_at", 0) > 600:
+        if st.get("status") in ("ready", "posted") and time.time() - (st.get("ready_at") or st.get("posted_at") or 0) > 600:
             break
         time.sleep(5)
     server.shutdown()

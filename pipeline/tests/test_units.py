@@ -666,5 +666,81 @@ class OwnPosts(unittest.TestCase):
                          [timedelta(minutes=60), timedelta(minutes=240)])
 
 
+class ManualPosts(unittest.TestCase):
+    """Since 2027-01-01 (no X API credits) every post is a page to post by hand, reported to Jarvis's outbox."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        import manual
+        import outbox
+        self.patches = [unittest.mock.patch.object(outbox, "FILE", self.tmp / "jarvis-outbox.jsonl"),
+                        unittest.mock.patch.object(manual, "PAGES", self.tmp / "posts"),
+                        unittest.mock.patch.object(manual, "FAKE", True)]
+        for p in self.patches:
+            p.start()
+        self.png = self.tmp / "1-shot.png"
+        self.png.write_bytes(b"\x89PNG fake")
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+
+    def test_outbox_one_line_per_id(self):
+        import outbox
+        self.assertTrue(outbox.report("bip-2030-01-01", "Hook line", [self.png], caption="the text", description="d"))
+        self.assertFalse(outbox.report("bip-2030-01-01", "Again", [self.png]))  # never the same id twice
+        lines = [json.loads(x) for x in outbox.FILE.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(len(lines), 1)
+        self.assertEqual({k: lines[0][k] for k in ("id", "queue", "title", "caption")},
+                         {"id": "bip-2030-01-01", "queue": "x", "title": "Hook line", "caption": "the text"})
+        self.assertTrue(lines[0]["createdAt"].endswith("Z"))
+        with unittest.mock.patch.object(outbox, "FILE", self.tmp / "missing" / "dir" / "x.jsonl"), \
+                unittest.mock.patch.object(core, "LOGS", self.tmp / "logs"):
+            self.assertFalse(outbox.report("a", "b", []))  # a failure only warns
+
+    def test_page_holds_the_text_and_the_image(self):
+        import manual
+        page = manual.build("2030-01-01-bip", "Line one.\n\nLine two </script>", [self.png], "Build in public, day 9", "Tue")
+        html = page.read_text(encoding="utf-8")
+        self.assertIn("Line one.", html)
+        self.assertIn("data:image/png;base64,", html)
+        self.assertNotIn("Line two </script>", html)  # escaped, so the page's data block cannot break
+        self.assertEqual((page.parent / "post.txt").read_text(encoding="utf-8"), "Line one.\n\nLine two </script>")
+        self.assertTrue((page.parent / "1-shot.png").exists())
+
+    def test_build_in_public_ends_as_a_page_not_in_the_queue(self):
+        import bip
+        import outbox
+        d = date(2030, 1, 1)
+        with unittest.mock.patch.object(bip, "DIR", self.tmp / "bip"), unittest.mock.patch.object(core, "LOGS", self.tmp / "logs"):
+            page = bip.ready(d, "Today was absolute garbage.\n\nThis is day 9.", [self.png])
+            st = bip.load(d)
+        self.assertEqual(st["status"], "ready")
+        self.assertEqual(Path(st["page"]), page)
+        self.assertTrue(page.exists())
+        line = json.loads(outbox.FILE.read_text(encoding="utf-8"))
+        self.assertEqual((line["id"], line["title"]), ("bip-2030-01-01", "Today was absolute garbage."))
+        self.assertIn("Today was absolute garbage.", line["caption"])
+
+    def test_switched_off_loops_do_nothing(self):
+        import poster
+        import step
+        off = {"x_api.posting": False, "threads.enabled": False}
+        with unittest.mock.patch.object(core, "cfg", lambda k, d=None: off.get(k, d)), \
+                unittest.mock.patch.object(poster, "node", side_effect=AssertionError("post.js must not run")), \
+                unittest.mock.patch.object(step, "arrange", side_effect=AssertionError("no thread work")):
+            self.assertIsNone(poster.main())
+            self.assertEqual(step.main(), 12)
+
+    def test_post_js_refuses_while_posting_is_off(self):
+        conf = json.loads((core.PIPE / "config.json").read_text(encoding="utf-8"))
+        if conf.get("x_api", {}).get("posting") is not False:
+            self.skipTest("x_api.posting is on in this config")
+        p = subprocess.run(["node", "post.js"], cwd=core.ROOT, capture_output=True, timeout=60,
+                           env={k: v for k, v in __import__("os").environ.items() if k != "POSTS_FAKE_X"})
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("switched off", p.stderr.decode("utf-8", "replace"))
+
+
 if __name__ == "__main__":
     unittest.main()

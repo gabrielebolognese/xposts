@@ -104,6 +104,8 @@ def arrange() -> None:
 
 
 def main() -> int:
+    if core.cfg("threads.enabled", True) is False:  # 2027-01-01: the owner dropped the thread posts
+        return 12
     run = None
     try:
         stages.push_pending()
